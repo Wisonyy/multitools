@@ -5,9 +5,10 @@ import FileDropzone from '../../../components/files/FileDropzone.jsx'
 import PageThumb from '../../../components/files/PageThumb.jsx'
 import PdfFileHeader from '../../../components/files/PdfFileHeader.jsx'
 import ProcessButton from '../../../components/files/ProcessButton.jsx'
-import ResultPanel from '../../../components/files/ResultPanel.jsx'
+import ResultPanel, { OrderBadge } from '../../../components/files/ResultPanel.jsx'
 import Spinner from '../../../components/Spinner.jsx'
 import ToolInfo from '../../../components/ui/ToolInfo.jsx'
+import useDragReorder from '../../../hooks/useDragReorder.js'
 import usePdfFile from '../../../hooks/usePdfFile.js'
 import { MB, baseName, moveItem } from '../../../utils/files.js'
 import { editPdf } from '../../../services/pdf/pdfOps.js'
@@ -45,6 +46,11 @@ export default function EditPdf() {
   const rotateAll = (delta) => setPages((prev) => prev.map((p) => ({ ...p, rotation: turn(p.rotation, delta) })))
 
   const kept = pages.filter((p) => !p.deleted)
+  const { itemProps, dragging, over } = useDragReorder((from, to) => setPages((prev) => moveItem(prev, from, to)))
+  // Posición que tendrá cada página en el PDF final (las eliminadas no cuentan)
+  const finalPosition = []
+  let counter = 0
+  for (const p of pages) finalPosition.push(p.deleted ? null : ++counter)
   const changed = pages.some((p, i) => p.deleted || p.rotation || p.index !== i)
 
   const reset = () => {
@@ -58,7 +64,7 @@ export default function EditPdf() {
     setError('')
     try {
       const data = await editPdf(item.bytes, kept)
-      setResult([{ name: `${baseName(item.name)}-editado.pdf`, data, mime: 'application/pdf' }])
+      setResult({ outputs: [{ name: `${baseName(item.name)}-editado.pdf`, data, mime: 'application/pdf' }], kept })
     } catch (err) {
       setError(errorMessage(err))
     } finally {
@@ -73,7 +79,12 @@ export default function EditPdf() {
       <ErrorNote className="mt-3">{loadError}</ErrorNote>
 
       {item && result && (
-        <ResultPanel outputs={result} onReset={reset} note={`El documento final tiene ${kept.length} página${kept.length === 1 ? '' : 's'}.`} />
+        <ResultPanel
+          outputs={result.outputs}
+          onReset={reset}
+          pageLabel={(_, p) => `Original: pág. ${result.kept[p].index + 1}${result.kept[p].rotation ? ` · ${result.kept[p].rotation}°` : ''}`}
+          note={`El documento final tiene ${result.kept.length} página${result.kept.length === 1 ? '' : 's'}.`}
+        />
       )}
 
       {item && !result && (
@@ -101,13 +112,17 @@ export default function EditPdf() {
             {pages.map((p, pos) => (
               <li
                 key={p.index}
-                className={`rounded-xl p-2 ring-1 transition ${p.deleted ? 'bg-rose-50/60 ring-rose-200' : 'bg-white ring-slate-200'}`}
+                {...itemProps(pos)}
+                className={`cursor-grab rounded-xl p-2 ring-1 transition active:cursor-grabbing ${p.deleted ? 'bg-rose-50/60 ring-rose-200' : over === pos && dragging !== pos ? 'bg-white ring-2 ring-brand-500' : 'bg-white ring-slate-200'} ${dragging === pos ? 'opacity-40' : ''}`}
               >
-                <div className={`relative ${p.deleted ? 'opacity-30 grayscale' : ''}`}>
+                <div className="relative">
+                  {!p.deleted && <OrderBadge n={finalPosition[pos]} />}
+                  <div className={p.deleted ? 'opacity-30 grayscale' : ''}>
                   <PageThumb doc={item.doc} pageNumber={p.index + 1} rotation={p.rotation} />
+                  </div>
                 </div>
                 <p className="mt-1 text-center text-xs text-slate-500">
-                  {p.deleted ? <span className="font-semibold text-rose-600">Se eliminará</span> : `Página ${p.index + 1}`}
+                  {p.deleted ? <span className="font-semibold text-rose-600">Se eliminará</span> : finalPosition[pos] === p.index + 1 ? `Página ${p.index + 1}` : <span className="font-medium text-brand-700">Era la página {p.index + 1}</span>}
                   {!p.deleted && p.rotation ? ` · ${p.rotation}°` : ''}
                 </p>
                 <div className="mt-1 flex items-center justify-center">
@@ -158,7 +173,7 @@ export default function EditPdf() {
             content: (
               <ul className="list-disc space-y-1 pl-5">
                 <li><strong>Girar</strong> páginas escaneadas al revés o de lado, una a una o todas a la vez.</li>
-                <li><strong>Reordenar</strong> moviendo cada página antes o después.</li>
+                <li><strong>Reordenar</strong> arrastrando las páginas o con las flechas. El número de cada miniatura es su posición en el PDF final.</li>
                 <li><strong>Eliminar</strong> páginas en blanco o que sobran (puedes recuperarlas antes de guardar).</li>
               </ul>
             ),

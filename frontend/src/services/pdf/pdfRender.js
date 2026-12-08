@@ -62,3 +62,19 @@ export function canvasToBytes(canvas, mime = 'image/jpeg', quality = 0.9) {
     )
   })
 }
+
+/**
+ * Miniatura de la primera página como imagen (data URL).
+ * Abre el PDF, dibuja la página y lo cierra enseguida para no ocupar memoria.
+ */
+export async function renderThumbnail(bytes, { width = 200, pageNumber = 1 } = {}) {
+  const doc = await openPdf(bytes)
+  try {
+    const canvas = await renderPage(doc, pageNumber, { width })
+    const url = canvas.toDataURL('image/jpeg', 0.82)
+    canvas.width = canvas.height = 0
+    return url
+  } finally {
+    doc.loadingTask.destroy()
+  }
+}

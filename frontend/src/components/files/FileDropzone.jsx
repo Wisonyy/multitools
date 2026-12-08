@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { TriangleAlert, Upload } from 'lucide-react'
 import { FILE_KINDS, formatBytes, validateFiles } from '../../utils/files.js'
 
@@ -21,6 +21,19 @@ export default function FileDropzone({
   const [dragging, setDragging] = useState(false)
   const [errors, setErrors] = useState([])
   const [busy, setBusy] = useState(false)
+
+  // Si el usuario suelta un archivo fuera de la zona, el navegador lo abriría y se perdería el trabajo
+  useEffect(() => {
+    const guard = (e) => {
+      if (e.dataTransfer?.types?.includes('Files')) e.preventDefault()
+    }
+    window.addEventListener('dragover', guard)
+    window.addEventListener('drop', guard)
+    return () => {
+      window.removeEventListener('dragover', guard)
+      window.removeEventListener('drop', guard)
+    }
+  }, [])
 
   const accept = kinds.flatMap((k) => [FILE_KINDS[k].mime, ...FILE_KINDS[k].ext.split(',')]).join(',')
   const labels = kinds.map((k) => FILE_KINDS[k].label).join(', ')

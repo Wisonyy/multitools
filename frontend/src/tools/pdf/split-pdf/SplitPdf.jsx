@@ -84,7 +84,14 @@ export default function SplitPdf() {
           outputs.push({ name: `${name}-${String(i + 1).padStart(2, '0')}-paginas-${label}.pdf`, data })
         })
       }
-      setResult(outputs.map((o) => ({ ...o, mime: 'application/pdf' })))
+      const groups = plan.groups
+      setResult({
+        outputs: outputs.map((o, i) => {
+          const n = groups[i].length
+          return { ...o, mime: 'application/pdf', detail: n === 1 ? `Pág. ${groups[i][0] + 1}` : `${n} págs. (${describePages(groups[i])})` }
+        }),
+        groups,
+      })
     } catch (err) {
       setError(errorMessage(err))
     } finally {
@@ -100,7 +107,14 @@ export default function SplitPdf() {
       {loading && <Spinner label="Abriendo el PDF…" />}
       <ErrorNote className="mt-3">{loadError}</ErrorNote>
 
-      {item && result && <ResultPanel outputs={result} onReset={reset} zipName={`${baseName(item.name)}-dividido.zip`} />}
+      {item && result && (
+        <ResultPanel
+          outputs={result.outputs}
+          onReset={reset}
+          zipName={`${baseName(item.name)}-dividido.zip`}
+          pageLabel={(o, p) => `Original: pág. ${result.groups[o][p] + 1}`}
+        />
+      )}
 
       {item && !result && (
         <>

@@ -1,31 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
+import useInView from '../../hooks/useInView.js'
 import { renderPage } from '../../services/pdf/pdfRender.js'
 
 /**
- * Miniatura de una página PDF. Solo se dibuja cuando aparece en pantalla,
+ * Miniatura de una página de un PDF ya abierto. Solo se dibuja cuando aparece en pantalla,
  * para que los documentos largos no bloqueen el navegador.
  */
 export default function PageThumb({ doc, pageNumber, rotation = 0, width = 150, className = '' }) {
   const holderRef = useRef(null)
   const canvasRef = useRef(null)
-  const [visible, setVisible] = useState(false)
+  const visible = useInView(holderRef)
   const [state, setState] = useState('loading')
-
-  useEffect(() => {
-    const el = holderRef.current
-    if (!el) return
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true)
-          observer.disconnect()
-        }
-      },
-      { rootMargin: '200px' },
-    )
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [])
 
   useEffect(() => {
     if (!visible || !doc) return

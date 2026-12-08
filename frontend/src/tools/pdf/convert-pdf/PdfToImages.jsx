@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Image as ImageIcon } from 'lucide-react'
 import ErrorNote, { errorMessage } from '../../../components/files/ErrorNote.jsx'
 import FileDropzone from '../../../components/files/FileDropzone.jsx'
+import PageThumb from '../../../components/files/PageThumb.jsx'
 import PdfFileHeader from '../../../components/files/PdfFileHeader.jsx'
 import ProcessButton from '../../../components/files/ProcessButton.jsx'
 import ResultPanel from '../../../components/files/ResultPanel.jsx'
@@ -110,6 +111,24 @@ export default function PdfToImages() {
           />
         )}
       </div>
+
+      <h3 className="mt-6 text-sm font-semibold text-slate-800">
+        Vista previa · {pages.length ? `se crearán ${pages.length} ${pages.length === 1 ? 'imagen' : 'imágenes'}` : 'elige qué páginas convertir'}
+      </h3>
+      <ol className="mt-3 grid max-h-[30rem] grid-cols-3 gap-3 overflow-auto rounded-xl p-1 sm:grid-cols-4 lg:grid-cols-6">
+        {Array.from({ length: pageCount }, (_, i) => {
+          const included = pages.includes(i)
+          return (
+            <li key={i} className={`rounded-xl p-2 ring-1 transition ${included ? 'bg-brand-50/60 ring-brand-300' : 'opacity-40 ring-slate-200'}`}>
+              <PageThumb doc={item.doc} pageNumber={i + 1} width={120} />
+              <p className="mt-1 text-center text-[11px] text-slate-500">
+                Pág. {i + 1}
+                {included && <span className="font-semibold text-brand-700"> · imagen {pages.indexOf(i) + 1}</span>}
+              </p>
+            </li>
+          )
+        })}
+      </ol>
 
       {tooMany && <ErrorNote className="mt-4">Se pueden convertir hasta {MAX_PAGES} páginas cada vez. Elige «Solo algunas» y escribe un rango.</ErrorNote>}
       <ErrorNote className="mt-4">{error}</ErrorNote>
