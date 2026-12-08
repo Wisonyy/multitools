@@ -36,3 +36,11 @@ export function downloadUrl(filename, url) {
   a.click()
   a.remove()
 }
+
+/** Descarga datos binarios (p. ej. un PDF generado) como archivo. */
+export function downloadBlob(filename, data, mime = 'application/octet-stream') {
+  const blob = data instanceof Blob ? data : new Blob([data], { type: mime })
+  const url = URL.createObjectURL(blob)
+  downloadUrl(filename, url)
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
+}

@@ -25,12 +25,12 @@ export const tools = [
   {
     slug: 'convertir-pdf',
     name: 'Convertir PDF',
-    description: 'Convierte PDF a imágenes o texto, y documentos a PDF.',
+    description: 'Convierte PDF a JPG o PNG, y fotos o imágenes a PDF.',
     category: 'pdf',
     icon: FileOutput,
-    keywords: ['word', 'jpg', 'imagen', 'texto', 'transformar'],
+    keywords: ['jpg', 'png', 'imagen', 'foto', 'transformar', 'pasar'],
     popular: true,
-    component: null,
+    component: () => import('../tools/pdf/convert-pdf/ConvertPdf.jsx'),
   },
   {
     slug: 'unir-pdf',
@@ -40,7 +40,7 @@ export const tools = [
     icon: Combine,
     keywords: ['combinar', 'juntar', 'fusionar', 'merge'],
     popular: true,
-    component: null,
+    component: () => import('../tools/pdf/merge-pdf/MergePdf.jsx'),
   },
   {
     slug: 'dividir-pdf',
@@ -48,8 +48,8 @@ export const tools = [
     description: 'Separa un PDF en varios archivos o extrae páginas.',
     category: 'pdf',
     icon: Scissors,
-    keywords: ['separar', 'extraer', 'paginas', 'split'],
-    component: null,
+    keywords: ['separar', 'extraer', 'paginas', 'split', 'cortar'],
+    component: () => import('../tools/pdf/split-pdf/SplitPdf.jsx'),
   },
   {
     slug: 'editar-pdf',
@@ -57,8 +57,8 @@ export const tools = [
     description: 'Rota, reordena y elimina páginas de tu PDF.',
     category: 'pdf',
     icon: FilePen,
-    keywords: ['rotar', 'ordenar', 'eliminar', 'paginas'],
-    component: null,
+    keywords: ['rotar', 'girar', 'ordenar', 'eliminar', 'borrar', 'paginas'],
+    component: () => import('../tools/pdf/edit-pdf/EditPdf.jsx'),
   },
   {
     slug: 'comprimir-pdf',

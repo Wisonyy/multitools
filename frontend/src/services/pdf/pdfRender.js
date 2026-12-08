@@ -1,0 +1,64 @@
+/**
+ * Dibujo de páginas PDF en el navegador con pdf.js (Mozilla).
+ * Se usa para las miniaturas y para convertir PDF a imagen.
+ * pdf.js solo interpreta el documento para dibujarlo: no ejecuta su JavaScript.
+ */
+import { GlobalWorkerOptions, getDocument } from 'pdfjs-dist'
+import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
+import { PdfError } from './pdfOps.js'
+
+GlobalWorkerOptions.workerSrc = workerUrl
+
+/** Límite de píxeles por imagen para no agotar la memoria del navegador (≈ 6000 × 6000). */
+export const MAX_PIXELS = 36_000_000
+
+/** Abre un PDF para dibujarlo. Copia los bytes porque pdf.js se queda con el búfer original. */
+export async function openPdf(bytes, name = 'El archivo') {
+  try {
+    return await getDocument({ data: bytes.slice(), enableXfa: false, stopAtErrors: false }).promise
+  } catch (err) {
+    if (err?.name === 'PasswordException') {
+      throw new PdfError(`${name} está protegido con contraseña. Quítale la protección antes de usarlo.`, 'encrypted')
+    }
+    throw new PdfError(`${name} está dañado o no es un PDF válido.`, 'invalid')
+  }
+}
+
+/**
+ * Dibuja una página en un canvas.
+ * @param {import('pdfjs-dist').PDFDocumentProxy} doc
+ * @param {number} pageNumber - desde 1
+ * @param {{ scale?: number, width?: number, rotation?: number, canvas?: HTMLCanvasElement, background?: string }} opts
+ */
+export async function renderPage(doc, pageNumber, { scale, width, rotation = 0, canvas, background = '#ffffff' } = {}) {
+  const page = await doc.getPage(pageNumber)
+  const totalRotation = (page.rotate + rotation) % 360
+  const base = page.getViewport({ scale: 1, rotation: totalRotation })
+  let finalScale = scale ?? (width ? width / base.width : 1)
+  // Si la imagen fuera enorme, reducimos la escala para que el navegador pueda con ella
+  const pixels = base.width * base.height * finalScale * finalScale
+  if (pixels > MAX_PIXELS) finalScale *= Math.sqrt(MAX_PIXELS / pixels)
+
+  const viewport = page.getViewport({ scale: finalScale, rotation: totalRotation })
+  const target = canvas ?? document.createElement('canvas')
+  target.width = Math.max(1, Math.floor(viewport.width))
+  target.height = Math.max(1, Math.floor(viewport.height))
+  const context = target.getContext('2d', { alpha: false })
+  await page.render({ canvas: target, canvasContext: context, viewport, background }).promise
+  page.cleanup()
+  return target
+}
+
+/** Convierte un canvas en bytes de imagen (JPG o PNG). */
+export function canvasToBytes(canvas, mime = 'image/jpeg', quality = 0.9) {
+  return new Promise((resolve, reject) => {
+    canvas.toBlob(
+      async (blob) => {
+        if (!blob) return reject(new PdfError('No se pudo crear la imagen. Prueba con una resolución menor.', 'render'))
+        resolve(new Uint8Array(await blob.arrayBuffer()))
+      },
+      mime,
+      quality,
+    )
+  })
+}
