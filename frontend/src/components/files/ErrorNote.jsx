@@ -12,7 +12,7 @@ export default function ErrorNote({ children, className = '' }) {
 
 /** Traduce cualquier error a un texto para el usuario (sin detalles técnicos). */
 export function errorMessage(err, fallback = 'Algo salió mal al procesar el archivo. Inténtalo de nuevo.') {
-  if (err?.name === 'PdfError') return err.message
+  if (err?.name === 'PdfError' || err?.name === 'ApiError') return err.message
   if (err?.name === 'RangeError' || /memory|allocation/i.test(err?.message ?? '')) {
     return 'El archivo es demasiado grande para procesarlo en este dispositivo. Prueba con uno más pequeño.'
   }

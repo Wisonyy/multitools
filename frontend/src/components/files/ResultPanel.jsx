@@ -18,9 +18,10 @@ const kindOf = (mime) => (mime === 'application/pdf' ? 'pdf' : mime === 'image/p
  *   outputs: { name: string, data: Uint8Array, mime: string, detail?: string }[],
  *   zipName?: string, onReset: () => void, note?: string,
  *   pageLabel?: (outputIndex: number, pageIndex: number) => string,
+ *   server?: boolean, // true si el archivo se procesó en el backend (cambia el aviso de privacidad)
  * }} props
  */
-export default function ResultPanel({ outputs, zipName = 'archivos.zip', onReset, note, pageLabel }) {
+export default function ResultPanel({ outputs, zipName = 'archivos.zip', onReset, note, pageLabel, server = false }) {
   const ref = useRef(null)
   const [preview, setPreview] = useState(null) // índice del archivo abierto en grande
   const total = outputs.reduce((sum, o) => sum + o.data.length, 0)
@@ -85,7 +86,11 @@ export default function ResultPanel({ outputs, zipName = 'archivos.zip', onReset
         </>
       )}
 
-      <p className="mt-4 text-xs text-slate-500">Los archivos se han creado en tu navegador y no se han subido a ningún servidor.</p>
+      <p className="mt-4 text-xs text-slate-500">
+        {server
+          ? 'El archivo se procesó en nuestro servidor y no se ha guardado allí: solo existe en tu navegador hasta que lo descargues.'
+          : 'Los archivos se han creado en tu navegador y no se han subido a ningún servidor.'}
+      </p>
 
       {preview !== null && (
         <PreviewDialog

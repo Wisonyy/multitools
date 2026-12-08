@@ -66,9 +66,9 @@ export const tools = [
     description: 'Reduce el tamaño de tus PDF manteniendo la calidad.',
     category: 'pdf',
     icon: FileArchive,
-    keywords: ['reducir', 'tamaño', 'peso', 'optimizar'],
+    keywords: ['reducir', 'tamaño', 'peso', 'optimizar', 'achicar'],
     popular: true,
-    component: null,
+    component: () => import('../tools/pdf/compress-pdf/CompressPdf.jsx'),
   },
   {
     slug: 'proteger-pdf',
@@ -76,8 +76,8 @@ export const tools = [
     description: 'Añade una contraseña para cifrar tu documento PDF.',
     category: 'pdf',
     icon: FileLock2,
-    keywords: ['contraseña', 'cifrar', 'seguridad', 'bloquear'],
-    component: null,
+    keywords: ['contraseña', 'cifrar', 'seguridad', 'bloquear', 'clave', 'encriptar'],
+    component: () => import('../tools/pdf/protect-pdf/ProtectPdf.jsx'),
   },
 
   // ---------- CALCULADORAS ----------

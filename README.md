@@ -22,6 +22,16 @@ npm run build    # versión de producción en frontend/dist
 npm run preview  # revisar la versión de producción
 ```
 
+## Ejecutar el backend (Comprimir y Proteger PDF)
+Ver `backend/README.md`. Resumen (PowerShell, en otra terminal):
+```powershell
+cd backend
+py -m venv .venv                                                  # solo la primera vez
+.venv\Scripts\python -m pip install -r requirements-dev.txt       # solo la primera vez
+.venv\Scripts\python -m uvicorn app.main:app --reload --port 8000
+```
+Las demás herramientas funcionan sin backend.
+
 ## Estructura del frontend
 ```
 frontend/src/
@@ -44,4 +54,5 @@ frontend/src/
 Ver `frontend/.env.example`. Mientras `VITE_ADSENSE_CLIENT` esté vacío no se muestra ningún anuncio en producción.
 
 ## Publicación
-En Vercel, indicar **Root Directory: `frontend`**.
+En Vercel, indicar **Root Directory: `frontend`** y la variable `VITE_API_URL` con la URL pública del backend.
+El backend se publica aparte, en un servicio compatible con Python (ver `backend/README.md`).
