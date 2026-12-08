@@ -1,0 +1,20 @@
+# Dependencias y compilaciones
+node_modules/
+dist/
+
+# Variables de entorno (pueden contener claves)
+.env
+.env.local
+.env.*.local
+
+# Python (backend)
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Sistema y editores
+*.log
+.DS_Store
+.vscode/*
+!.vscode/extensions.json

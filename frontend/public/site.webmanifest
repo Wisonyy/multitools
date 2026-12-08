@@ -1,0 +1,9 @@
+{
+  "name": "MultiTools Online",
+  "short_name": "MultiTools",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }],
+  "theme_color": "#14161A",
+  "background_color": "#F8FAFC",
+  "display": "standalone",
+  "start_url": "/"
+}
