@@ -11,6 +11,24 @@ export const FILE_KINDS = {
   pdf: { label: 'PDF', mime: 'application/pdf', ext: '.pdf' },
   jpeg: { label: 'JPG', mime: 'image/jpeg', ext: '.jpg,.jpeg' },
   png: { label: 'PNG', mime: 'image/png', ext: '.png' },
+  // Documentos de Office: se reconocen por su contenedor (ZIP, OLE o RTF) y su extensión.
+  // El servidor vuelve a comprobarlos a fondo antes de convertirlos.
+  word: { label: 'Word (.docx, .doc, .odt, .rtf)', mime: '', ext: '.docx,.doc,.odt,.rtf' },
+  excel: { label: 'Excel (.xlsx, .xls, .ods)', mime: '', ext: '.xlsx,.xls,.ods' },
+  powerpoint: { label: 'PowerPoint (.pptx, .ppt, .odp)', mime: '', ext: '.pptx,.ppt,.odp' },
+}
+
+/** Contenedor que debe tener cada extensión de Office. */
+const OFFICE_CONTAINERS = {
+  docx: 'zip', xlsx: 'zip', pptx: 'zip', odt: 'zip', ods: 'zip', odp: 'zip',
+  doc: 'ole', xls: 'ole', ppt: 'ole',
+  rtf: 'rtf',
+}
+
+/** Extensión en minúsculas ("Informe.DOCX" → "docx"). */
+export function extensionOf(filename) {
+  const match = String(filename || '').toLowerCase().match(/\.([a-z0-9]+)$/)
+  return match ? match[1] : ''
 }
 
 /** 1536 → "1,5 KB". */
@@ -41,6 +59,25 @@ export function detectFileKind(bytes) {
     if (bytes[i] === 0x25 && bytes[i + 1] === 0x50 && bytes[i + 2] === 0x44 && bytes[i + 3] === 0x46 && bytes[i + 4] === 0x2d) {
       return 'pdf'
     }
+  }
+  // Contenedores de documentos de Office
+  if (bytes[0] === 0x50 && bytes[1] === 0x4b && bytes[2] === 0x03 && bytes[3] === 0x04) return 'zip'
+  if (bytes[0] === 0xd0 && bytes[1] === 0xcf && bytes[2] === 0x11 && bytes[3] === 0xe0) return 'ole'
+  if (bytes[0] === 0x7b && bytes[1] === 0x5c && bytes[2] === 0x72 && bytes[3] === 0x74 && bytes[4] === 0x66) return 'rtf'
+  return null
+}
+
+/**
+ * Tipo final de un archivo combinando contenido y extensión.
+ * PDF, JPG y PNG se reconocen solo por el contenido; Office necesita además la extensión correcta.
+ */
+export function resolveFileKind(bytes, filename) {
+  const detected = detectFileKind(bytes)
+  if (detected === 'pdf' || detected === 'jpeg' || detected === 'png') return detected
+  const ext = extensionOf(filename)
+  if (!detected || OFFICE_CONTAINERS[ext] !== detected) return null
+  for (const kind of ['word', 'excel', 'powerpoint']) {
+    if (FILE_KINDS[kind].ext.split(',').includes(`.${ext}`)) return kind
   }
   return null
 }
@@ -78,7 +115,7 @@ export async function validateFiles(files, { kinds, maxSize, maxFiles, current =
       continue
     }
     const header = new Uint8Array(await file.slice(0, 1100).arrayBuffer())
-    const kind = detectFileKind(header)
+    const kind = resolveFileKind(header, file.name)
     if (!kind || !kinds.includes(kind)) {
       errors.push(`«${file.name}» no es un archivo válido. Formatos admitidos: ${allowed}.`)
       continue

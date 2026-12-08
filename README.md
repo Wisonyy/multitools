@@ -22,7 +22,7 @@ npm run build    # versión de producción en frontend/dist
 npm run preview  # revisar la versión de producción
 ```
 
-## Ejecutar el backend (Comprimir y Proteger PDF)
+## Ejecutar el backend (Comprimir, Proteger y Office a PDF)
 Ver `backend/README.md`. Resumen (PowerShell, en otra terminal):
 ```powershell
 cd backend

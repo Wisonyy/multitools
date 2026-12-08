@@ -1,5 +1,5 @@
 import {
-  FileOutput, Combine, Scissors, FilePen, FileArchive, FileLock2,
+  FileOutput, Combine, Scissors, FilePen, FileArchive, FileLock2, FileText, FileSpreadsheet, Presentation,
   Cake, Coins, Ruler, Percent, Receipt, Landmark,
   QrCode, Type, KeyRound, Timer, CaseSensitive, Fingerprint,
 } from 'lucide-react'
@@ -78,6 +78,34 @@ export const tools = [
     icon: FileLock2,
     keywords: ['contraseña', 'cifrar', 'seguridad', 'bloquear', 'clave', 'encriptar'],
     component: () => import('../tools/pdf/protect-pdf/ProtectPdf.jsx'),
+  },
+  {
+    slug: 'word-a-pdf',
+    name: 'Word a PDF',
+    description: 'Convierte documentos de Word (DOCX, DOC) a PDF manteniendo el formato.',
+    category: 'pdf',
+    icon: FileText,
+    keywords: ['word', 'docx', 'doc', 'documento', 'convertir', 'odt', 'rtf'],
+    popular: true,
+    component: () => import('../tools/pdf/office-to-pdf/WordToPdf.jsx'),
+  },
+  {
+    slug: 'excel-a-pdf',
+    name: 'Excel a PDF',
+    description: 'Convierte hojas de cálculo de Excel (XLSX, XLS) a PDF.',
+    category: 'pdf',
+    icon: FileSpreadsheet,
+    keywords: ['excel', 'xlsx', 'xls', 'hoja de calculo', 'tabla', 'convertir', 'ods'],
+    component: () => import('../tools/pdf/office-to-pdf/ExcelToPdf.jsx'),
+  },
+  {
+    slug: 'powerpoint-a-pdf',
+    name: 'PowerPoint a PDF',
+    description: 'Convierte presentaciones de PowerPoint (PPTX, PPT) a PDF.',
+    category: 'pdf',
+    icon: Presentation,
+    keywords: ['powerpoint', 'pptx', 'ppt', 'presentacion', 'diapositivas', 'convertir', 'odp'],
+    component: () => import('../tools/pdf/office-to-pdf/PowerPointToPdf.jsx'),
   },
 
   // ---------- CALCULADORAS ----------

@@ -35,7 +35,7 @@ export default function FileDropzone({
     }
   }, [])
 
-  const accept = kinds.flatMap((k) => [FILE_KINDS[k].mime, ...FILE_KINDS[k].ext.split(',')]).join(',')
+  const accept = kinds.flatMap((k) => [FILE_KINDS[k].mime, ...FILE_KINDS[k].ext.split(',')]).filter(Boolean).join(',')
   const labels = kinds.map((k) => FILE_KINDS[k].label).join(', ')
   const full = current >= maxFiles
 

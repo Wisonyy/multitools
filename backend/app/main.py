@@ -12,6 +12,8 @@ from fastapi.responses import JSONResponse, Response
 
 from . import config
 from .compress import LEVELS, compress_pdf
+from .office import FORMATS as OFFICE_FORMATS
+from .office import OfficeUnavailableError, convert_to_pdf
 from .pdf_common import PdfInputError
 from .protect import protect_pdf
 
@@ -71,12 +73,14 @@ def _run_job(fn, *args, **kwargs):
         raise HTTPException(503, "El servidor está ocupado. Inténtalo de nuevo en unos segundos.")
     try:
         return fn(*args, **kwargs)
-    except PdfInputError:
+    except (PdfInputError, HTTPException):
         raise
+    except OfficeUnavailableError as exc:
+        raise HTTPException(503, "La conversión de documentos no está disponible ahora. Inténtalo más tarde.") from exc
     except MemoryError as exc:
-        raise HTTPException(413, "El PDF es demasiado grande para procesarlo.") from exc
+        raise HTTPException(413, "El archivo es demasiado grande para procesarlo.") from exc
     except Exception as exc:  # no mostramos detalles internos al usuario
-        raise HTTPException(500, "No se pudo procesar el PDF. Comprueba que no esté dañado.") from exc
+        raise HTTPException(500, "No se pudo procesar el archivo. Comprueba que no esté dañado.") from exc
     finally:
         _jobs.release()
 
@@ -111,4 +115,14 @@ def protect(
 ):
     data = _read_upload(file)
     result = _run_job(protect_pdf, data, password, allow_print=allow_print, allow_copy=allow_copy)
+    return _pdf_response(result, len(data))
+
+
+@app.post("/api/office/to-pdf")
+def office_to_pdf(file: UploadFile = File(...), kind: str = Form(...)):
+    """Convierte un documento de Word, Excel o PowerPoint a PDF."""
+    if kind not in OFFICE_FORMATS:
+        raise HTTPException(422, "Tipo de documento no válido.")
+    data = _read_upload(file)
+    result = _run_job(convert_to_pdf, data, file.filename or "", kind)
     return _pdf_response(result, len(data))
