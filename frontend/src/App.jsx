@@ -21,6 +21,7 @@ export default function App() {
       <Route element={<Layout />}>
         <Route index element={<Home />} />
         <Route path="categoria/:categoryId" element={<CategoryPage />} />
+        <Route path="acerca-de" element={<LegalPage page="acerca-de" />} />
         <Route path="privacidad" element={<LegalPage page="privacidad" />} />
         <Route path="terminos" element={<LegalPage page="terminos" />} />
         <Route path="cookies" element={<LegalPage page="cookies" />} />

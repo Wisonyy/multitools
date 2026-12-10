@@ -10,6 +10,8 @@ ErrorDocument 404 /404.html
 <IfModule mod_mime.c>
   AddType text/javascript .mjs
   AddType application/wasm .wasm
+  AddType "text/markdown; charset=utf-8" .md
+  AddType "text/plain; charset=utf-8" .txt
 </IfModule>
 
 <IfModule mod_rewrite.c>
@@ -20,6 +22,14 @@ ErrorDocument 404 /404.html
   RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
   RewriteCond %{HTTPS} off
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+  # Agentes de IA que piden Markdown («Accept: text/markdown») reciben la versión .md de la página
+  RewriteCond %{HTTP:Accept} text/markdown [NC]
+  RewriteRule ^$ /index.md [L]
+  RewriteCond %{HTTP:Accept} text/markdown [NC]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteCond %{REQUEST_FILENAME}/index.md -f
+  RewriteRule ^(.+?)/?$ /$1/index.md [L]
 
   # /unir-pdf/ → /unir-pdf (la URL que conoce Google)
   RewriteCond %{REQUEST_FILENAME} -d
@@ -36,4 +46,13 @@ ErrorDocument 404 /404.html
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  # La misma URL puede dar HTML o Markdown según lo que pida el cliente: que ninguna caché los mezcle
+  <FilesMatch "\.(html|md)$">
+    Header merge Vary "Accept"
+  </FilesMatch>
+  # Anuncia el resumen para IA (RFC 8288). Cada página indica además su versión Markdown
+  # dentro del HTML (<link rel="alternate" type="text/markdown">).
+  <FilesMatch "^index\.html$">
+    Header add Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+  </FilesMatch>
 </IfModule>

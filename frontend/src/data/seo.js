@@ -4,6 +4,7 @@
  */
 import { categories } from './categories.js'
 import { tools, getToolsByCategory } from './tools.js'
+import { CONTACT_EMAIL, LEGAL_PAGES } from './legal.js'
 
 export const SITE_NAME = 'MultiTools Online'
 
@@ -19,12 +20,26 @@ export const categoryTitle = (category) => `Herramientas ${category.name} gratis
 export const HOME_DESCRIPTION = `${tools.length} herramientas gratuitas en línea: unir, dividir y convertir PDF, calculadoras de edad, préstamos y porcentajes, generador de QR, citas APA, promedio de notas y más.`
 
 export const LEGAL = {
+  'acerca-de': { title: 'Acerca de', description: 'Qué es MultiTools Online, cómo funcionan sus herramientas gratuitas y cómo contactarnos.' },
   privacidad: { title: 'Política de privacidad', description: 'Cómo trata MultiTools Online tus datos y tus archivos: procesamiento en el navegador, cuentas opcionales con Google y borrado a los 5 días.' },
   terminos: { title: 'Términos de uso', description: 'Condiciones de uso de las herramientas gratuitas de MultiTools Online.' },
-  cookies: { title: 'Política de cookies', description: 'Qué cookies usa MultiTools Online: solo una cookie técnica de sesión si inicias sesión.' },
+  cookies: { title: 'Política de cookies', description: 'Qué cookies usa MultiTools Online: una cookie técnica de sesión y, solo si las aceptas, cookies de medición de Google.' },
 }
 
 const APP_CATEGORY = { pdf: 'UtilitiesApplication', calculadoras: 'UtilitiesApplication', productividad: 'ProductivityApplication', educacion: 'EducationalApplication' }
+
+/** Quién está detrás de la web (datos estructurados de Organization). */
+export const organization = (siteUrl) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${siteUrl}/#organization`,
+  name: SITE_NAME,
+  url: `${siteUrl}/`,
+  logo: `${siteUrl}/icon.svg`,
+  description: 'Herramientas gratuitas en línea para trabajar con PDF, hacer cálculos, ser más productivo y estudiar.',
+  email: CONTACT_EMAIL,
+  contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: CONTACT_EMAIL, availableLanguage: ['es'] },
+})
 
 const breadcrumb = (siteUrl, items) => ({
   '@context': 'https://schema.org',
@@ -34,7 +49,8 @@ const breadcrumb = (siteUrl, items) => ({
 
 /**
  * Todas las páginas que deben aparecer en Google.
- * @returns {{ path: string, title: string, description: string, heading: string, links: { href: string, text: string }[], jsonLd: object[] }[]}
+ * sections: texto de la página («Acerca de» y legales) para las versiones sin JavaScript y en Markdown.
+ * @returns {{ path: string, title: string, description: string, heading: string, links: { href: string, text: string }[], jsonLd: object[], sections?: [string, string][] }[]}
  */
 export function buildRoutes(siteUrl) {
   const routes = [
@@ -44,7 +60,18 @@ export function buildRoutes(siteUrl) {
       description: HOME_DESCRIPTION,
       heading: 'Todas las herramientas que necesitas, en un solo lugar',
       links: [...categories.map((c) => ({ href: `/categoria/${c.id}`, text: c.name })), ...tools.map((t) => ({ href: `/${t.slug}`, text: t.name }))],
-      jsonLd: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, url: `${siteUrl}/`, inLanguage: 'es' }],
+      jsonLd: [
+        { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, url: `${siteUrl}/`, inLanguage: 'es', publisher: { '@id': `${siteUrl}/#organization` } },
+        organization(siteUrl),
+        {
+          '@context': 'https://schema.org',
+          '@type': 'ItemList',
+          name: `Herramientas de ${SITE_NAME}`,
+          itemListElement: tools
+            .filter((t) => t.component)
+            .map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, url: `${siteUrl}/${t.slug}` })),
+        },
+      ],
     },
   ]
 
@@ -89,7 +116,21 @@ export function buildRoutes(siteUrl) {
   }
 
   for (const [page, meta] of Object.entries(LEGAL)) {
-    routes.push({ path: `/${page}`, title: `${meta.title} | ${SITE_NAME}`, description: meta.description, heading: meta.title, links: [{ href: '/', text: 'Inicio' }], jsonLd: [] })
+    const about = page === 'acerca-de'
+    routes.push({
+      path: `/${page}`,
+      title: `${meta.title} | ${SITE_NAME}`,
+      description: meta.description,
+      heading: LEGAL_PAGES[page].title,
+      sections: LEGAL_PAGES[page].sections,
+      links: [{ href: '/', text: 'Inicio' }],
+      jsonLd: about
+        ? [
+            { '@context': 'https://schema.org', '@type': 'AboutPage', name: LEGAL_PAGES[page].title, url: `${siteUrl}/${page}`, inLanguage: 'es', about: { '@id': `${siteUrl}/#organization` } },
+            organization(siteUrl),
+          ]
+        : [],
+    })
   }
   return routes
 }

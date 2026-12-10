@@ -3,6 +3,7 @@ import Logo from './Logo.jsx'
 import { categories } from '../data/categories.js'
 import { popularTools } from '../data/tools.js'
 import { GTM_ID, openCookieSettings } from '../services/consent.js'
+import { CONTACT_EMAIL } from '../data/legal.js'
 
 export default function Footer() {
   const year = new Date().getFullYear()
@@ -40,9 +41,11 @@ export default function Footer() {
           </ul>
         </nav>
 
-        <nav aria-label="Legal">
-          <h2 className="text-sm font-semibold text-white">Legal</h2>
+        <nav aria-label="Información y legal">
+          <h2 className="text-sm font-semibold text-white">Información</h2>
           <ul className="mt-3 space-y-2 text-sm">
+            <li><Link to="/acerca-de" className="text-slate-400 hover:text-white">Acerca de</Link></li>
+            <li><a href={`mailto:${CONTACT_EMAIL}`} className="text-slate-400 hover:text-white">Contacto</a></li>
             <li><Link to="/privacidad" className="text-slate-400 hover:text-white">Política de privacidad</Link></li>
             <li><Link to="/terminos" className="text-slate-400 hover:text-white">Términos de uso</Link></li>
             <li><Link to="/cookies" className="text-slate-400 hover:text-white">Política de cookies</Link></li>
