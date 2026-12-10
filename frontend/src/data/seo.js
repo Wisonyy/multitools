@@ -16,7 +16,7 @@ export function toolDescription(tool) {
 }
 export const categoryTitle = (category) => `Herramientas ${category.name} gratis`
 
-export const HOME_DESCRIPTION = `${tools.length} herramientas gratuitas en línea: unir y comprimir PDF, calculadoras de edad, préstamos y porcentajes, generador de QR, citas APA, promedio de notas y más.`
+export const HOME_DESCRIPTION = `${tools.length} herramientas gratuitas en línea: unir, dividir y convertir PDF, calculadoras de edad, préstamos y porcentajes, generador de QR, citas APA, promedio de notas y más.`
 
 export const LEGAL = {
   privacidad: { title: 'Política de privacidad', description: 'Cómo trata MultiTools Online tus datos y tus archivos: procesamiento en el navegador, cuentas opcionales con Google y borrado a los 5 días.' },

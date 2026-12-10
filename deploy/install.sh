@@ -109,7 +109,7 @@ esac
 
 # ---------- Frontend ----------
 say "Compilando la web (frontend)"
-(cd "$APP_DIR/frontend" && npm ci && npm run build)
+(cd "$APP_DIR/frontend" && npm ci && VITE_BACKEND=on npm run build)
 
 # ---------- Servicio de la API ----------
 say "Configurando la API como servicio (systemd)"

@@ -9,7 +9,7 @@ export const categories = [
   {
     id: 'pdf',
     name: 'PDF',
-    description: 'Convierte, une, divide y protege tus documentos PDF.',
+    description: 'Convierte, une, divide y edita tus documentos PDF.',
     icon: FileText,
     color: {
       text: 'text-rose-600',

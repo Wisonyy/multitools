@@ -3,6 +3,7 @@
  * La sesión va en una cookie HttpOnly que el navegador envía solo a /api.
  */
 import { ApiError, messageForStatus } from './api.js'
+import { BACKEND_ENABLED } from '../data/tools.js'
 
 const API_URL = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '')
 
@@ -33,6 +34,7 @@ async function call(path, { method = 'GET', body, form } = {}) {
 
 /** { enabled, googleClientId, user } — si el servidor no responde, las cuentas se consideran desactivadas. */
 export async function getSession() {
+  if (!BACKEND_ENABLED) return { enabled: false, googleClientId: null, user: null } // web publicada sin servidor
   try {
     return await call('/api/auth/me')
   } catch {

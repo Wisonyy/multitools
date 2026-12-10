@@ -11,7 +11,7 @@ echo "==> Actualizando dependencias de Python"
 "$APP_DIR/backend/.venv/bin/pip" install -r "$APP_DIR/backend/requirements.txt"
 
 echo "==> Compilando la web"
-(cd "$APP_DIR/frontend" && npm ci && npm run build)
+(cd "$APP_DIR/frontend" && npm ci && VITE_BACKEND=on npm run build)
 
 echo "==> Reiniciando la API"
 systemctl restart multitools-api

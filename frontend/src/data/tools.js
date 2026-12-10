@@ -15,13 +15,21 @@ import {
  *  - icon: componente de lucide-react.
  *  - keywords: palabras extra para el buscador.
  *  - popular: si aparece en "Herramientas populares".
+ *  - server: true si necesita el backend de Python. Se ocultan (no aparecen ni en el
+ *    sitemap) cuando VITE_BACKEND=off, p. ej. en un hosting sin servidor de Python.
  *  - component: import dinámico de la herramienta. Si es null,
  *    la página muestra "En desarrollo" (nunca un botón falso).
  *
  * Para añadir una herramienta: crea su componente en src/tools/<categoría>/
  * y agrega un objeto aquí. No hay que tocar nada más.
  */
-export const tools = [
+// En el navegador lo pone Vite; al generar las páginas (Node) lo pone scripts/prerender.mjs
+const env = import.meta.env ?? globalThis.process?.env ?? {}
+
+/** false si la web se publica sin el backend de Python (VITE_BACKEND=off). */
+export const BACKEND_ENABLED = String(env.VITE_BACKEND ?? '').toLowerCase() !== 'off'
+
+const allTools = [
   // ---------- PDF ----------
   {
     slug: 'convertir-pdf',
@@ -63,6 +71,7 @@ export const tools = [
   },
   {
     slug: 'comprimir-pdf',
+    server: true,
     name: 'Comprimir PDF',
     description: 'Reduce el tamaño de tus PDF manteniendo la calidad.',
     category: 'pdf',
@@ -73,6 +82,7 @@ export const tools = [
   },
   {
     slug: 'proteger-pdf',
+    server: true,
     name: 'Proteger PDF',
     description: 'Añade una contraseña para cifrar tu documento PDF.',
     category: 'pdf',
@@ -82,6 +92,7 @@ export const tools = [
   },
   {
     slug: 'desbloquear-pdf',
+    server: true,
     name: 'Desbloquear PDF',
     description: 'Quita la contraseña o las restricciones de un PDF del que conoces la clave.',
     category: 'pdf',
@@ -138,6 +149,7 @@ export const tools = [
   },
   {
     slug: 'traducir-pdf',
+    server: true,
     name: 'Traducir PDF',
     description: 'Traduce el texto de un PDF a otro idioma y descárgalo en Word.',
     category: 'pdf',
@@ -156,6 +168,7 @@ export const tools = [
   },
   {
     slug: 'word-a-pdf',
+    server: true,
     name: 'Word a PDF',
     description: 'Convierte documentos de Word (DOCX, DOC) a PDF manteniendo el formato.',
     category: 'pdf',
@@ -166,6 +179,7 @@ export const tools = [
   },
   {
     slug: 'excel-a-pdf',
+    server: true,
     name: 'Excel a PDF',
     description: 'Convierte hojas de cálculo de Excel (XLSX, XLS) a PDF.',
     category: 'pdf',
@@ -175,6 +189,7 @@ export const tools = [
   },
   {
     slug: 'powerpoint-a-pdf',
+    server: true,
     name: 'PowerPoint a PDF',
     description: 'Convierte presentaciones de PowerPoint (PPTX, PPT) a PDF.',
     category: 'pdf',
@@ -322,6 +337,9 @@ export const tools = [
     component: () => import('../tools/education/grade-average/GradeAverage.jsx'),
   },
 ]
+
+/** Herramientas visibles: sin backend se quitan las que lo necesitan (nunca botones que fallen). */
+export const tools = BACKEND_ENABLED ? allTools : allTools.filter((t) => !t.server)
 
 export const getToolBySlug = (slug) => tools.find((t) => t.slug === slug)
 export const getToolsByCategory = (categoryId) => tools.filter((t) => t.category === categoryId)

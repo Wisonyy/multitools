@@ -9,12 +9,14 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { loadEnv } from 'vite'
-import { buildRoutes, SITE_NAME } from '../src/data/seo.js'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = join(root, 'dist')
 const env = loadEnv('production', root, 'VITE_')
 const siteUrl = (process.env.VITE_SITE_URL || env.VITE_SITE_URL || '').replace(/\/$/, '')
+// Mismas herramientas visibles que en la web (VITE_BACKEND=off oculta las que necesitan servidor)
+process.env.VITE_BACKEND ??= env.VITE_BACKEND ?? ''
+const { buildRoutes, SITE_NAME } = await import('../src/data/seo.js')
 
 if (!/^https:\/\/[^/]+$/.test(siteUrl)) {
   console.warn('⚠ VITE_SITE_URL no está definida (o no es https://dominio). Se generan las páginas sin URL canónica ni sitemap.')
