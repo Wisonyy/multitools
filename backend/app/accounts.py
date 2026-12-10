@@ -121,13 +121,16 @@ def login_google(body: GoogleLogin, response: Response, db: Session = Depends(ge
     if not info.get("email") or not info.get("email_verified"):
         raise HTTPException(401, "Tu cuenta de Google no tiene un correo verificado.")
 
+    email = str(info["email"])[:320]
+    name = str(info.get("name") or "")[:200]
     user = db.scalar(select(User).where(User.google_sub == str(info["sub"])))
     if user is None:
-        user = User(id=str(uuid.uuid4()), google_sub=str(info["sub"]))
+        user = User(id=str(uuid.uuid4()), google_sub=str(info["sub"]), email=email, name=name)
         db.add(user)
-    user.email = str(info["email"])[:320]
-    user.name = str(info.get("name") or "")[:200]
+    user.email = email
+    user.name = name
     user.last_login_at = utcnow()
+    db.flush()  # el usuario debe existir en la base de datos antes que su sesión (clave foránea)
 
     token = secrets.token_urlsafe(32)
     db.add(AuthSession(token_hash=_hash(token), user_id=user.id, expires_at=utcnow() + timedelta(days=config.SESSION_DAYS)))

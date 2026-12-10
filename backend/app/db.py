@@ -2,7 +2,7 @@
 
 from datetime import UTC, datetime
 
-from sqlalchemy import DateTime, ForeignKey, Integer, String, create_engine
+from sqlalchemy import DateTime, ForeignKey, Integer, String, create_engine, event
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
 
 from . import config
@@ -65,6 +65,16 @@ engine = create_engine(
     pool_recycle=3600,
     connect_args={"check_same_thread": False} if _is_sqlite else {},
 )
+
+if _is_sqlite:
+    # SQLite no comprueba las claves foráneas por defecto; MySQL sí. Se activan para que
+    # el desarrollo y los tests fallen igual que en producción (y funcione ON DELETE CASCADE).
+    @event.listens_for(engine, "connect")
+    def _sqlite_foreign_keys(dbapi_connection, _record):
+        cursor = dbapi_connection.cursor()
+        cursor.execute("PRAGMA foreign_keys=ON")
+        cursor.close()
+
 SessionLocal = sessionmaker(bind=engine, expire_on_commit=False)
 
 
