@@ -2,6 +2,10 @@
 node_modules/
 dist/
 
+# Archivos copiados o descargados automáticamente (no se suben)
+frontend/public/ocr/
+backend/models/
+
 # Variables de entorno (pueden contener claves)
 .env
 .env.local

@@ -43,6 +43,8 @@ Comprueba que funciona en http://localhost:8000/api/health
 | POST   | `/api/pdf/compress`  | `file` + `level` (`baja`, `recomendada`, `maxima`) → PDF      |
 | POST   | `/api/pdf/protect`   | `file` + `password` (+ `allow_print`, `allow_copy`) → PDF     |
 | POST   | `/api/pdf/unlock`    | `file` + `password` (vacía si solo tiene restricciones) → PDF |
+| GET    | `/api/translate/languages` | Idiomas disponibles según los modelos instalados        |
+| POST   | `/api/translate`     | JSON `{source, target, texts: [...]}` → `{texts: [...]}`      |
 | POST   | `/api/office/to-pdf` | `file` + `kind` (`word`, `excel`, `powerpoint`) → PDF         |
 
 ## Seguridad y privacidad
@@ -73,3 +75,18 @@ backend/
     office.py      Word, Excel y PowerPoint a PDF (LibreOffice)
   tests/           Pruebas con pytest
 ```
+
+## Traducción (Traducir PDF)
+
+La traducción se hace en el propio servidor con los modelos abiertos de Argos Translate
+(basados en OPUS-MT, licencia CC BY 4.0: hay que citarlos, ya se hace en la página de la herramienta).
+Los modelos no se suben a Git; se descargan con:
+
+```powershell
+.venv\Scripts\python scripts\download_models.py           # todos (≈ 1,1 GB)
+.venv\Scripts\python scripts\download_models.py en_es es_en  # solo algunos pares
+```
+
+Idiomas: español, inglés, francés, portugués, alemán e italiano. Entre dos idiomas sin modelo
+directo se traduce pasando por el inglés. Cada modelo cargado ocupa entre 150 y 400 MB de RAM
+(`TRANSLATE_MAX_MODELS` limita cuántos se mantienen cargados).

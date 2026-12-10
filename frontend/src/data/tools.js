@@ -1,5 +1,5 @@
 import {
-  FileOutput, Combine, Scissors, FilePen, FileArchive, FileLock2, LockOpen, Stamp, ListOrdered, PenLine, FileType, FileText, FileSpreadsheet, Presentation,
+  FileOutput, Combine, Scissors, FilePen, FileArchive, FileLock2, LockOpen, Stamp, ListOrdered, PenLine, FileType, ScanText, Languages, FileText, FileSpreadsheet, Presentation,
   Cake, Coins, Ruler, Percent, Receipt, Landmark,
   QrCode, Type, KeyRound, Timer, CaseSensitive, Fingerprint,
 } from 'lucide-react'
@@ -124,6 +124,34 @@ export const tools = [
     icon: FileType,
     keywords: ['extraer texto', 'txt', 'copiar texto', 'convertir', 'leer'],
     component: () => import('../tools/pdf/pdf-to-text/PdfToText.jsx'),
+  },
+  {
+    slug: 'pdf-a-word',
+    name: 'PDF a Word',
+    description: 'Convierte un PDF en un documento de Word editable, también si está escaneado.',
+    category: 'pdf',
+    icon: FileText,
+    keywords: ['word', 'docx', 'editar', 'convertir', 'documento', 'editable'],
+    popular: true,
+    component: () => import('../tools/pdf/pdf-to-word/PdfToWord.jsx'),
+  },
+  {
+    slug: 'traducir-pdf',
+    name: 'Traducir PDF',
+    description: 'Traduce el texto de un PDF a otro idioma y descárgalo en Word.',
+    category: 'pdf',
+    icon: Languages,
+    keywords: ['traducir', 'traductor', 'idioma', 'ingles', 'español', 'frances', 'translate'],
+    component: () => import('../tools/pdf/translate-pdf/TranslatePdf.jsx'),
+  },
+  {
+    slug: 'ocr-pdf',
+    name: 'OCR: reconocer texto',
+    description: 'Saca el texto de PDF escaneados y fotos de documentos.',
+    category: 'pdf',
+    icon: ScanText,
+    keywords: ['ocr', 'escaneado', 'escaner', 'foto', 'imagen a texto', 'reconocer', 'extraer texto'],
+    component: () => import('../tools/pdf/ocr-pdf/OcrPdf.jsx'),
   },
   {
     slug: 'word-a-pdf',

@@ -9,6 +9,7 @@ import threading
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, Response
+from pydantic import BaseModel, Field
 
 from . import config
 from .compress import LEVELS, compress_pdf
@@ -16,6 +17,7 @@ from .office import FORMATS as OFFICE_FORMATS
 from .office import OfficeUnavailableError, convert_to_pdf
 from .pdf_common import PdfInputError
 from .protect import protect_pdf
+from .translate import TranslateInputError, TranslateUnavailableError, available_languages, translate_texts
 from .unlock import unlock_pdf
 
 app = FastAPI(
@@ -57,7 +59,8 @@ async def security_headers(request: Request, call_next):
 
 
 @app.exception_handler(PdfInputError)
-async def pdf_input_error(_request: Request, exc: PdfInputError):
+@app.exception_handler(TranslateInputError)
+async def input_error(_request: Request, exc: ValueError):
     return JSONResponse({"detail": str(exc)}, status_code=400)
 
 
@@ -74,8 +77,10 @@ def _run_job(fn, *args, **kwargs):
         raise HTTPException(503, "El servidor está ocupado. Inténtalo de nuevo en unos segundos.")
     try:
         return fn(*args, **kwargs)
-    except (PdfInputError, HTTPException):
+    except (PdfInputError, TranslateInputError, HTTPException):
         raise
+    except TranslateUnavailableError as exc:
+        raise HTTPException(503, "La traducción entre estos idiomas no está disponible ahora.") from exc
     except OfficeUnavailableError as exc:
         raise HTTPException(503, "La conversión de documentos no está disponible ahora. Inténtalo más tarde.") from exc
     except MemoryError as exc:
@@ -135,3 +140,21 @@ def office_to_pdf(file: UploadFile = File(...), kind: str = Form(...)):
     data = _read_upload(file)
     result = _run_job(convert_to_pdf, data, file.filename or "", kind)
     return _pdf_response(result, len(data))
+
+
+class TranslateRequest(BaseModel):
+    source: str = Field(min_length=2, max_length=5)
+    target: str = Field(min_length=2, max_length=5)
+    texts: list[str] = Field(max_length=400)
+
+
+@app.get("/api/translate/languages")
+def translate_languages():
+    """Idiomas disponibles según los modelos instalados en el servidor."""
+    return {"languages": available_languages()}
+
+
+@app.post("/api/translate")
+def translate(body: TranslateRequest):
+    """Traduce una lista de párrafos. El texto no se guarda ni se registra."""
+    return {"texts": _run_job(translate_texts, body.texts, body.source, body.target)}

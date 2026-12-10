@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { Download, FileType, RotateCcw } from 'lucide-react'
 import ErrorNote, { errorMessage } from '../../../components/files/ErrorNote.jsx'
 import FileDropzone from '../../../components/files/FileDropzone.jsx'
@@ -63,8 +64,9 @@ export default function PdfToText() {
 
           {empty && (
             <ErrorNote className="mt-5">
-              Este PDF no tiene texto que se pueda extraer. Seguramente es un documento escaneado o una imagen: para leerlo
-              haría falta reconocimiento de texto (OCR), que todavía no ofrecemos.
+              Este PDF no tiene texto que se pueda extraer: seguramente es un documento escaneado o una imagen. Usa la
+              herramienta{' '}
+              <Link to="/ocr-pdf" className="font-semibold underline">OCR: reconocer texto</Link> para leerlo.
             </ErrorNote>
           )}
 

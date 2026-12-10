@@ -3,3 +3,6 @@ uvicorn[standard]==0.56.0
 python-multipart==0.0.34
 pikepdf==10.18.4
 pillow==13.0.0
+ctranslate2==4.9.2
+sentencepiece==0.2.3
+sacremoses==0.1.1
