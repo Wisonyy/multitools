@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom'
 import Header from './Header.jsx'
 import Footer from './Footer.jsx'
 import ErrorBoundary from './ErrorBoundary.jsx'
+import CookieBanner from './CookieBanner.jsx'
 
 /** Estructura común: encabezado, contenido de cada página y pie. */
 export default function Layout() {
@@ -28,6 +29,7 @@ export default function Layout() {
         </ErrorBoundary>
       </main>
       <Footer />
+      <CookieBanner />
     </div>
   )
 }

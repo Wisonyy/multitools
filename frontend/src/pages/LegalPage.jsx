@@ -13,6 +13,7 @@ const pages = {
       ['Cuenta opcional con Google', 'Si decides iniciar sesión con Google, solo recibimos y guardamos tu nombre, tu correo y el identificador de tu cuenta de Google, para reconocerte. No obtenemos tu contraseña ni acceso a tu Gmail, Drive ni otros datos de Google. Puedes borrar tu cuenta en cualquier momento desde «Mis archivos» y se eliminará todo.'],
       ['Archivos guardados en tu cuenta', 'Solo guardamos en el servidor los archivos para los que pulsas «Guardar en mi cuenta». Se almacenan cifrados, solo tú puedes descargarlos y se borran automáticamente a los 5 días (o antes, si los borras tú). Hay un límite de espacio por cuenta.'],
       ['Archivos subidos', 'Los archivos que subas a las herramientas que usan el servidor se procesan únicamente para generar el resultado y se descartan al terminar. No los guardamos de forma permanente ni los compartimos con terceros.'],
+      ['Medición de visitas (solo si aceptas)', 'Usamos Google Tag Manager para incorporar herramientas de medición de Google, como Google Analytics, que nos dicen cuántas personas visitan la web y qué herramientas se usan, para mejorarla. Solo se cargan si pulsas «Aceptar» en el aviso de cookies; si las rechazas, no se carga nada de Google y la web funciona igual. Google recibe datos técnicos como páginas vistas, tipo de dispositivo, navegador y una dirección IP aproximada, y los trata según su propia política de privacidad. Nunca enviamos a Google el contenido de tus archivos ni lo que escribes en las herramientas. Puedes cambiar tu elección cuando quieras en «Configurar cookies», al pie de cada página.'],
       ['Publicidad', 'En el futuro el sitio podrá mostrar anuncios de Google AdSense. Google puede usar cookies para mostrar anuncios. Esta política se actualizará antes de activarlos.'],
       ['Contacto', 'Si tienes dudas sobre el tratamiento de tus datos, puedes escribirnos a través de los canales de contacto del sitio.'],
     ],
@@ -30,10 +31,12 @@ const pages = {
   cookies: {
     title: 'Política de cookies',
     sections: [
-      ['Situación actual', 'Actualmente MultiTools Online no utiliza cookies de publicidad ni de seguimiento.'],
+      ['Resumen', 'MultiTools Online solo usa cookies técnicas necesarias y, si tú lo aceptas, cookies de medición de Google. Actualmente no usamos cookies de publicidad.'],
       ['Cookie de sesión', 'Si inicias sesión, usamos una única cookie técnica («mt_session») para mantener tu sesión abierta hasta 7 días. Es necesaria para que funcione tu cuenta, no sirve para seguirte y se borra al cerrar sesión.'],
       ['Inicio de sesión con Google', 'El botón «Iniciar sesión con Google» lo carga Google solo en las páginas donde lo usas, y Google puede utilizar sus propias cookies según su política de privacidad.'],
-      ['En el futuro', 'Si activamos publicidad o analítica, te informaremos aquí y te pediremos consentimiento cuando la ley lo exija.'],
+      ['Cookies de medición (opcionales)', 'Si pulsas «Aceptar» en el aviso de cookies, cargamos Google Tag Manager y las herramientas de medición de Google que configuremos en él (por ejemplo, Google Analytics, con cookies como «_ga»). Sirven para contar visitas y saber qué herramientas se usan. Si pulsas «Rechazar», no se cargan ni se crean esas cookies.'],
+      ['Tu elección', 'Guardamos tu elección en el almacenamiento de tu navegador («mto-consent-v1») para no preguntarte en cada visita. Puedes cambiarla cuando quieras en «Configurar cookies», al pie de cada página. Si retiras tu permiso, borramos las cookies de medición de Google de este sitio.'],
+      ['En el futuro', 'Si activamos publicidad, te informaremos aquí y te pediremos consentimiento cuando la ley lo exija.'],
     ],
   },
 }

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import Logo from './Logo.jsx'
 import { categories } from '../data/categories.js'
 import { popularTools } from '../data/tools.js'
+import { GTM_ID, openCookieSettings } from '../services/consent.js'
 
 export default function Footer() {
   const year = new Date().getFullYear()
@@ -45,6 +46,13 @@ export default function Footer() {
             <li><Link to="/privacidad" className="text-slate-400 hover:text-white">Política de privacidad</Link></li>
             <li><Link to="/terminos" className="text-slate-400 hover:text-white">Términos de uso</Link></li>
             <li><Link to="/cookies" className="text-slate-400 hover:text-white">Política de cookies</Link></li>
+            {GTM_ID && (
+              <li>
+                <button type="button" onClick={() => openCookieSettings()} className="text-slate-400 hover:text-white">
+                  Configurar cookies
+                </button>
+              </li>
+            )}
           </ul>
         </nav>
       </div>
