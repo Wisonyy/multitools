@@ -20,7 +20,12 @@ export async function openPdf(bytes, name = 'El archivo') {
     if (err?.name === 'PasswordException') {
       throw new PdfError(`${name} está protegido con contraseña. Quítale la protección antes de usarlo.`, 'encrypted')
     }
-    throw new PdfError(`${name} está dañado o no es un PDF válido.`, 'invalid')
+    if (err?.name === 'InvalidPDFException' || err?.name === 'FormatError') {
+      throw new PdfError(`${name} está dañado o no es un PDF válido.`, 'invalid')
+    }
+    // Otro fallo (p. ej. no se pudo cargar el lector de PDF): no es culpa del archivo
+    console.error('No se pudo abrir el PDF con pdf.js:', err)
+    throw new PdfError('No se pudo abrir el lector de PDF. Recarga la página e inténtalo de nuevo.', 'reader')
   }
 }
 

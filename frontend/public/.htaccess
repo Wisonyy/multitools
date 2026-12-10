@@ -5,6 +5,13 @@ Options -Indexes -MultiViews
 DirectorySlash Off
 ErrorDocument 404 /404.html
 
+# Tipos de archivo que el hosting no conoce. Con «nosniff» el navegador se niega a ejecutar
+# un .mjs servido como text/plain, y sin él no funciona el lector de PDF (pdf.js).
+<IfModule mod_mime.c>
+  AddType text/javascript .mjs
+  AddType application/wasm .wasm
+</IfModule>
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
