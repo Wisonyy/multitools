@@ -317,7 +317,7 @@ export const tools = [
     description: 'Calcula tu promedio de notas simple o ponderado y qué nota necesitas para aprobar.',
     category: 'educacion',
     icon: GraduationCap,
-    keywords: ['promedio', 'media', 'notas', 'calificaciones', 'ponderado', 'creditos', 'aprobar'],
+    keywords: ['promedio', 'media', 'notas', 'calificaciones', 'ponderado', 'creditos', 'aprobar', 'unidades', 'silabo', 'universidad', 'vigesimal', 'acumulado'],
     popular: true,
     component: () => import('../tools/education/grade-average/GradeAverage.jsx'),
   },

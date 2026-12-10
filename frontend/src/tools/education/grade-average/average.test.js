@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { computeAverage, passes } from './average.js'
+import { computeAverage, computeCumulative, computeUnits, effectiveTarget, passes, roundHalfUp } from './average.js'
 
 const rows = (...pairs) => pairs.map(([grade, weight = '']) => ({ grade, weight }))
 
@@ -56,5 +56,59 @@ describe('aprobado', () => {
   it('compara con la nota mínima', () => {
     expect(passes(4.995, 5)).toBe(true) // se redondea a 2 decimales
     expect(passes(4.9, 5)).toBe(false)
+  })
+})
+
+describe('por unidades', () => {
+  const ev = (grade, weight) => ({ grade, weight })
+
+  it('curso completo de 3 unidades (examen 50 % + continua 50 %)', () => {
+    const units = [
+      { weight: '30', evals: [ev('12', '50'), ev('14', '50')] },
+      { weight: '30', evals: [ev('10', '50'), ev('16', '50')] },
+      { weight: '40', evals: [ev('11', '50'), ev('13', '50')] },
+    ]
+    const r = computeUnits(units, { min: 0, max: 20, target: 10.5 })
+    expect(r.units.map((u) => u.average)).toEqual([13, 13, 12])
+    expect(r.final).toBe(12.6)
+    expect(r.needed).toBeNull()
+  })
+
+  it('con notas pendientes calcula lo que falta', () => {
+    // U1 (30 %) completa con 12; U2 (30 %) solo la mitad con 8; U3 (40 %) pendiente
+    const units = [
+      { weight: '30', evals: [ev('12', '100')] },
+      { weight: '30', evals: [ev('8', '50'), ev('', '50')] },
+      { weight: '40', evals: [ev('', '100')] },
+    ]
+    const r = computeUnits(units, { min: 0, max: 20, target: 10.5 })
+    expect(r.evaluated).toBe(45) // 30 + 15
+    expect(r.average).toBe(10.67) // (360 + 120) / 45
+    // (10,5·100 − 480) / 55 = 10,36
+    expect(r.needed).toEqual({ value: 10.36, status: 'ok', remaining: 55 })
+  })
+
+  it('valida porcentajes dentro de la unidad y entre unidades', () => {
+    expect(computeUnits([{ weight: '50', evals: [ev('10', '60'), ev('10', '60')] }]).errors[0].sum).toMatch(/120/)
+    expect(computeUnits([{ weight: '70', evals: [ev('10', '100')] }, { weight: '40', evals: [] }]).error).toMatch(/110/)
+    expect(computeUnits([{ weight: '', evals: [ev('10', '100')] }]).errors[0].weight).toBeTruthy()
+    expect(computeUnits([{ weight: '50', evals: [ev('25', '100')] }], { max: 20 }).errors[0].evals[0].grade).toMatch(/0 y 20/)
+  })
+
+  it('redondeo: 10,5 sube a 11 y baja la nota necesaria medio punto', () => {
+    expect(roundHalfUp(10.5)).toBe(11)
+    expect(roundHalfUp(10.49)).toBe(10)
+    expect(roundHalfUp(10.495)).toBe(11) // primero se redondea a 2 decimales (10,50)
+    expect(effectiveTarget(11, true)).toBe(10.5)
+    expect(effectiveTarget(11, false)).toBe(11)
+  })
+
+  it('promedio acumulado de varios ciclos', () => {
+    const cycle = computeAverage(rows(['14', '4'], ['12', '3'], ['16', '5']), { mode: 'credits', min: 0, max: 20 })
+    expect(cycle.average).toBe(14.33)
+    // (13·60 + 14,33·12) / 72
+    expect(computeCumulative({ average: '13', credits: '60' }, cycle).value).toBe(13.22)
+    expect(computeCumulative({ average: '', credits: '' }, cycle).value).toBeNull()
+    expect(computeCumulative({ average: '25', credits: '60' }, cycle).errors.average).toBeTruthy()
   })
 })
