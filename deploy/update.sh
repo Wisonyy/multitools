@@ -10,8 +10,11 @@ git -C "$APP_DIR" pull --ff-only
 echo "==> Actualizando dependencias de Python"
 "$APP_DIR/backend/.venv/bin/pip" install -r "$APP_DIR/backend/requirements.txt"
 
-echo "==> Compilando la web"
-(cd "$APP_DIR/frontend" && npm ci && VITE_BACKEND=on npm run build)
+# Solo si este VPS también sirve la web (si la web está en el hosting compartido, se publica sola desde GitHub)
+if [ -e /etc/nginx/sites-enabled/multitools ]; then
+  echo "==> Compilando la web"
+  (cd "$APP_DIR/frontend" && npm ci && VITE_BACKEND=on npm run build)
+fi
 
 echo "==> Reiniciando la API"
 systemctl restart multitools-api

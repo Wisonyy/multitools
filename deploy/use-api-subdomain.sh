@@ -11,13 +11,18 @@ API_DOMAIN="api.${DOMAIN}"
 APP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 [ "$(id -u)" -eq 0 ] || { echo "Ejecuta este script como root (o con sudo)."; exit 1; }
 
-sed "s|__API_DOMAIN__|$API_DOMAIN|g" "$APP_DIR/deploy/nginx-api.conf" > /etc/nginx/sites-available/multitools-api
+# Solo se crea la primera vez: después certbot le añade el HTTPS y no hay que sobrescribirlo
+if [ ! -f /etc/nginx/sites-available/multitools-api ]; then
+  sed "s|__API_DOMAIN__|$API_DOMAIN|g" "$APP_DIR/deploy/nginx-api.conf" > /etc/nginx/sites-available/multitools-api
+fi
 ln -sf /etc/nginx/sites-available/multitools-api /etc/nginx/sites-enabled/multitools-api
 nginx -t && systemctl reload nginx
 
 if [ ! -d "/etc/letsencrypt/live/$API_DOMAIN" ]; then
   if [ -n "${CERT_EMAIL:-}" ]; then MAIL=(-m "$CERT_EMAIL"); else MAIL=(--register-unsafely-without-email); fi
   certbot --nginx --non-interactive --agree-tos --redirect "${MAIL[@]}" -d "$API_DOMAIN"
+elif ! grep -q "listen 443" /etc/nginx/sites-available/multitools-api; then
+  certbot install --nginx --non-interactive --redirect --cert-name "$API_DOMAIN" -d "$API_DOMAIN"
 fi
 
 if [ "${REMOVE_WEB:-0}" = "1" ]; then

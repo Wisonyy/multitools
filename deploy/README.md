@@ -1,5 +1,9 @@
 # Publicar MultiTools Online en un VPS de Hostinger
 
+> **Configuración actual (diciembre de 2026):** la web está en el **hosting compartido** de Hostinger y se publica sola
+> en cada push al repositorio conectado. El VPS sirve **solo la API** en `https://api.multitoools.com`
+> (`deploy/use-api-subdomain.sh` con `REMOVE_WEB=1`). Para actualizar la API: `bash /var/www/multitools/deploy/update.sh`.
+
 Guía paso a paso, desde contratar el VPS hasta tener `https://multitoools.com` funcionando.
 Casi todo lo hace el script `install.sh`; tú solo copias y pegas comandos.
 
