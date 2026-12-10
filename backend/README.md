@@ -42,6 +42,7 @@ Comprueba que funciona en http://localhost:8000/api/health
 | GET    | `/api/health`        | Comprueba que la API está viva                                |
 | POST   | `/api/pdf/compress`  | `file` + `level` (`baja`, `recomendada`, `maxima`) → PDF      |
 | POST   | `/api/pdf/protect`   | `file` + `password` (+ `allow_print`, `allow_copy`) → PDF     |
+| POST   | `/api/pdf/unlock`    | `file` + `password` (vacía si solo tiene restricciones) → PDF |
 | POST   | `/api/office/to-pdf` | `file` + `kind` (`word`, `excel`, `powerpoint`) → PDF         |
 
 ## Seguridad y privacidad

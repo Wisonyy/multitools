@@ -16,6 +16,7 @@ from .office import FORMATS as OFFICE_FORMATS
 from .office import OfficeUnavailableError, convert_to_pdf
 from .pdf_common import PdfInputError
 from .protect import protect_pdf
+from .unlock import unlock_pdf
 
 app = FastAPI(
     title="MultiTools Online API",
@@ -115,6 +116,14 @@ def protect(
 ):
     data = _read_upload(file)
     result = _run_job(protect_pdf, data, password, allow_print=allow_print, allow_copy=allow_copy)
+    return _pdf_response(result, len(data))
+
+
+@app.post("/api/pdf/unlock")
+def unlock(file: UploadFile = File(...), password: str = Form("")):
+    """Quita la contraseña y las restricciones de un PDF (requiere la contraseña si la tiene)."""
+    data = _read_upload(file)
+    result = _run_job(unlock_pdf, data, password)
     return _pdf_response(result, len(data))
 
 
