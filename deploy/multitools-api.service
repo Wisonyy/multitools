@@ -1,0 +1,28 @@
+# Servicio de la API (FastAPI con uvicorn). deploy/install.sh rellena las rutas __...__
+[Unit]
+Description=MultiTools Online API
+After=network.target mariadb.service
+Wants=mariadb.service
+
+[Service]
+User=__APP_USER__
+Group=__APP_USER__
+WorkingDirectory=__APP_DIR__/backend
+Environment=HOME=__DATA_DIR__
+ExecStart=__APP_DIR__/backend/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --env-file __APP_DIR__/backend/.env --proxy-headers --forwarded-allow-ips=127.0.0.1
+Restart=always
+RestartSec=3
+
+# Protección: el servicio solo puede escribir en su carpeta de datos
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=__DATA_DIR__
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LimitNOFILE=4096
+
+[Install]
+WantedBy=multi-user.target

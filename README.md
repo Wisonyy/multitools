@@ -68,6 +68,8 @@ Los títulos y descripciones salen de `src/data/tools.js` y `src/data/seo.js` (l
 Tras publicar, da de alta el dominio en **Google Search Console** y envía `https://tudominio.com/sitemap.xml`.
 
 ## Publicación en el VPS (nginx)
+**Guía paso a paso y scripts automáticos: [`deploy/README.md`](deploy/README.md).** Lo de abajo es la referencia.
+
 Web y API en el mismo dominio (necesario también para la cookie de las cuentas). Ejemplo de `server`:
 ```nginx
 server {
