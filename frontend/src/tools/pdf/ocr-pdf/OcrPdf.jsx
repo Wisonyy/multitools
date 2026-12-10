@@ -3,6 +3,7 @@ import { ScanText, X } from 'lucide-react'
 import DocumentResult from '../../../components/files/DocumentResult.jsx'
 import ErrorNote from '../../../components/files/ErrorNote.jsx'
 import FileDropzone from '../../../components/files/FileDropzone.jsx'
+import PageScope, { resolveScope } from '../../../components/files/PageScope.jsx'
 import PdfFileHeader from '../../../components/files/PdfFileHeader.jsx'
 import ProcessButton from '../../../components/files/ProcessButton.jsx'
 import Spinner from '../../../components/Spinner.jsx'
@@ -18,6 +19,9 @@ export default function OcrPdf() {
   const pdf = usePdfFile()
   const [image, setImage] = useState(null) // { file, name, size, url }
   const [langs, setLangs] = useState('spa')
+  const [scope, setScope] = useState('all') // todas, una página o varias
+  const [single, setSingle] = useState('1')
+  const [ranges, setRanges] = useState('')
   const [error, setError] = useState('')
   const [result, setResult] = useState(null)
   const { run, cancel, progress, busy } = useDocumentExtraction()
@@ -36,12 +40,18 @@ export default function OcrPdf() {
     setImage(null)
     setResult(null)
     setError('')
+    setScope('all')
+    setSingle('1')
+    setRanges('')
   }
+
+  const pageCount = pdf.item?.pageCount ?? 0
+  const target = resolveScope(scope, ranges, pageCount, single)
 
   const start = async () => {
     setError('')
     try {
-      const model = await run(image ? { image: image.file } : { doc: pdf.item.doc }, { langs, images: false })
+      const model = await run(image ? { image: image.file } : { doc: pdf.item.doc }, { langs, images: false, pages: target.pages })
       if (countChars(model) === 0) setError('No se ha reconocido texto. Comprueba que la imagen se vea nítida y derecha, y que el idioma sea el correcto.')
       else setResult(model)
     } catch (err) {
@@ -87,9 +97,25 @@ export default function OcrPdf() {
           ) : (
             <>
               <SelectField className="mt-5 max-w-xs" label="Idioma del documento" options={OCR_LANGUAGES} value={langs} onChange={(e) => setLangs(e.target.value)} disabled={busy} />
+              {pageCount > 1 && (
+                <div className="mt-5">
+                  <PageScope
+                    scope={scope}
+                    onScope={setScope}
+                    ranges={ranges}
+                    onRanges={setRanges}
+                    single={single}
+                    onSingle={setSingle}
+                    doc={pdf.item.doc}
+                    error={target.error}
+                    pageCount={pageCount}
+                    disabled={busy}
+                  />
+                </div>
+              )}
               <ErrorNote className="mt-4">{error}</ErrorNote>
               <div className="mt-5 flex flex-wrap items-center gap-3">
-                <ProcessButton icon={ScanText} busy={busy} busyLabel={extractionLabel(progress)} onClick={start}>
+                <ProcessButton icon={ScanText} busy={busy} busyLabel={extractionLabel(progress)} onClick={start} disabled={Boolean(pdf.item && target.error)}>
                   Reconocer texto
                 </ProcessButton>
                 {busy && (

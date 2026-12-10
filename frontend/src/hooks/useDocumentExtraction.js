@@ -20,7 +20,7 @@ export default function useDocumentExtraction() {
   const cancel = useCallback(() => abortRef.current?.abort(), [])
 
   /** @param {{ doc?: object, image?: File }} source */
-  const run = useCallback(async (source, { ocr = true, langs = 'spa', images = true } = {}) => {
+  const run = useCallback(async (source, { ocr = true, langs = 'spa', images = true, pages } = {}) => {
     const controller = new AbortController()
     abortRef.current = controller
     setProgress({ page: 1, pageCount: 1, stage: 'text', progress: 0 })
@@ -41,6 +41,7 @@ export default function useDocumentExtraction() {
       }
       return await extractDocument(source.doc, {
         images,
+        pages,
         signal: controller.signal,
         onProgress: setProgress,
         recognizePage: ocr

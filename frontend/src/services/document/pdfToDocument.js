@@ -105,16 +105,20 @@ async function pageImages(page, ops, viewport) {
  *   recognizePage?: (pageNumber: number, onProgress: (p: number) => void) => Promise<object[]>,
  *   onProgress?: (info: { page: number, pageCount: number, stage: 'text'|'ocr', progress: number }) => void,
  *   signal?: AbortSignal,
- * }} options  recognizePage: OCR para páginas sin texto (si no se da, se dejan vacías)
+ *   pages?: number[],
+ * }} options  recognizePage: OCR para páginas sin texto (si no se da, se dejan vacías).
+ *   pages: índices (base 0) de las páginas a procesar; por defecto, todas.
  * @returns {Promise<{ pages: { ocr: boolean, blocks: object[] }[], ocrPages: number, scannedPages: number }>}
  */
-export async function extractDocument(doc, { images = true, recognizePage, onProgress, signal } = {}) {
+export async function extractDocument(doc, { images = true, recognizePage, onProgress, signal, pages: only } = {}) {
   const pages = []
   let ocrPages = 0
   let scannedPages = 0
-  for (let n = 1; n <= doc.numPages; n++) {
+  const numbers = only?.length ? only.map((i) => i + 1).filter((n) => n >= 1 && n <= doc.numPages) : Array.from({ length: doc.numPages }, (_, i) => i + 1)
+  for (const [position, n] of numbers.entries()) {
+    const step = { page: position + 1, pageCount: numbers.length }
     if (signal?.aborted) throw new DOMException('Cancelado', 'AbortError')
-    onProgress?.({ page: n, pageCount: doc.numPages, stage: 'text', progress: 0 })
+    onProgress?.({ ...step, stage: 'text', progress: 0 })
     const page = await doc.getPage(n)
     const viewport = page.getViewport({ scale: 1 })
     const ops = await page.getOperatorList() // también carga las fuentes (para saber si son negrita)
@@ -134,14 +138,14 @@ export async function extractDocument(doc, { images = true, recognizePage, onPro
     if (chars < MIN_PAGE_CHARS) {
       scannedPages++
       if (recognizePage) {
-        onProgress?.({ page: n, pageCount: doc.numPages, stage: 'ocr', progress: 0 })
-        blocks = await recognizePage(n, (progress) => onProgress?.({ page: n, pageCount: doc.numPages, stage: 'ocr', progress }))
+        onProgress?.({ ...step, stage: 'ocr', progress: 0 })
+        blocks = await recognizePage(n, (progress) => onProgress?.({ ...step, stage: 'ocr', progress }))
         ocr = true
         ocrPages++
       }
     }
     if (images) blocks = [...blocks, ...(await pageImages(page, ops, viewport))].sort((a, b) => a.top - b.top)
-    pages.push({ ocr, blocks })
+    pages.push({ number: n, ocr, blocks })
     page.cleanup()
   }
   return { ...assignHeadings({ pages }), ocrPages, scannedPages }

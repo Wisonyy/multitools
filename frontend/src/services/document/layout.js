@@ -6,7 +6,7 @@
  * Todas las medidas están en puntos y con el origen ARRIBA a la izquierda (como se ve la página).
  *
  * Modelo de documento resultante:
- *   { pages: [{ ocr: boolean, blocks: Block[] }] }
+ *   { pages: [{ number: número de página en el PDF, ocr: boolean, blocks: Block[] }] }
  *   Block = { type: 'paragraph', text, size, bold, level (0 normal, 1–3 título), top }
  *         | { type: 'image', png: Uint8Array, width, height, top }   (width/height en puntos)
  */
@@ -116,7 +116,7 @@ export function modelToText(model, { pageMarks = false } = {}) {
         .filter((b) => b.type === 'paragraph')
         .map((b) => b.text)
         .join('\n\n')
-      return pageMarks && model.pages.length > 1 ? `--- Página ${i + 1} ---\n${text}` : text
+      return pageMarks && model.pages.length > 1 ? `--- Página ${page.number ?? i + 1} ---\n${text}` : text
     })
     .join('\n\n')
     .trim()

@@ -76,3 +76,17 @@ describe('buildDocx', () => {
     expect(xml).toMatch(/w:br w:type="page"/)
   })
 })
+
+describe('extractDocument con páginas elegidas', () => {
+  it('procesa solo esas páginas y recuerda su número real', async () => {
+    const task = pdfjs.getDocument({ data: await samplePdf() })
+    const doc = await task.promise
+    const progress = []
+    const model = await extractDocument(doc, { images: false, pages: [1], onProgress: (p) => progress.push(p), recognizePage: async () => [{ type: 'paragraph', text: 'Escaneo', size: 12, bold: false, level: 0, top: 0 }] })
+    await task.destroy()
+    expect(model.pages).toHaveLength(1)
+    expect(model.pages[0].number).toBe(2)
+    expect(progress.every((p) => p.pageCount === 1 && p.page === 1)).toBe(true)
+    expect(modelToText({ pages: [...model.pages, { number: 5, blocks: [{ type: 'paragraph', text: 'x' }] }] }, { pageMarks: true })).toMatch(/^--- Página 2 ---\nEscaneo\n\n--- Página 5 ---/)
+  })
+})

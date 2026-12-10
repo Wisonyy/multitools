@@ -2,6 +2,7 @@ import {
   FileOutput, Combine, Scissors, FilePen, FileArchive, FileLock2, LockOpen, Stamp, ListOrdered, PenLine, FileType, ScanText, Languages, FileText, FileSpreadsheet, Presentation,
   Cake, Coins, Ruler, Percent, Receipt, Landmark,
   QrCode, Type, KeyRound, Timer, CaseSensitive, Fingerprint,
+  Quote, GraduationCap,
 } from 'lucide-react'
 
 /**
@@ -297,6 +298,28 @@ export const tools = [
     icon: Fingerprint,
     keywords: ['guid', 'identificador', 'id', 'unico', 'v4', 'v7', 'validar'],
     component: () => import('../tools/productivity/uuid-generator/UuidGenerator.jsx'),
+  },
+
+  // ---------- EDUCACIÓN ----------
+  {
+    slug: 'generador-de-citas-apa',
+    name: 'Generador de citas APA',
+    description: 'Crea referencias y citas en formato APA 7.ª edición para libros, artículos y webs.',
+    category: 'educacion',
+    icon: Quote,
+    keywords: ['apa', 'citas', 'referencias', 'bibliografia', 'normas apa', 'citar', 'tesis'],
+    popular: true,
+    component: () => import('../tools/education/apa-citation/ApaCitation.jsx'),
+  },
+  {
+    slug: 'calculadora-de-promedio',
+    name: 'Calculadora de promedio',
+    description: 'Calcula tu promedio de notas simple o ponderado y qué nota necesitas para aprobar.',
+    category: 'educacion',
+    icon: GraduationCap,
+    keywords: ['promedio', 'media', 'notas', 'calificaciones', 'ponderado', 'creditos', 'aprobar'],
+    popular: true,
+    component: () => import('../tools/education/grade-average/GradeAverage.jsx'),
   },
 ]
 

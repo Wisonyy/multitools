@@ -102,7 +102,7 @@ export default function Home() {
         {/* ---------- Categorías ---------- */}
         <section className="pt-12" aria-labelledby="titulo-categorias">
           <h2 id="titulo-categorias" className="mb-6 text-2xl font-bold text-slate-900">Explora por categoría</h2>
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {categories.map((c) => {
               const Icon = c.icon
               return (

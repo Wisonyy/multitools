@@ -1,4 +1,4 @@
-import { FileText, Calculator, Zap } from 'lucide-react'
+import { FileText, Calculator, Zap, GraduationCap } from 'lucide-react'
 
 /**
  * Categorías de herramientas.
@@ -40,6 +40,18 @@ export const categories = [
       bg: 'bg-emerald-50',
       ring: 'ring-emerald-200',
       solid: 'bg-emerald-600',
+    },
+  },
+  {
+    id: 'educacion',
+    name: 'Educación',
+    description: 'Citas en formato APA, promedio de notas y ayudas para estudiar.',
+    icon: GraduationCap,
+    color: {
+      text: 'text-violet-600',
+      bg: 'bg-violet-50',
+      ring: 'ring-violet-200',
+      solid: 'bg-violet-600',
     },
   },
 ]
