@@ -7,11 +7,12 @@ import ToolGrid from '../components/ToolGrid.jsx'
 import AdSlot from '../components/AdSlot.jsx'
 import useToolFilters from '../hooks/useToolFilters.js'
 import { categories } from '../data/categories.js'
-import { tools, popularTools, getToolsByCategory } from '../data/tools.js'
+import { popularTools, getToolsByCategory } from '../data/tools.js'
+import { HOME_DESCRIPTION } from '../data/seo.js'
 
 const features = [
-  { icon: Sparkles, title: 'Gratis y sin registro', text: 'Usa todas las herramientas sin crear una cuenta.' },
-  { icon: ShieldCheck, title: 'Privacidad primero', text: 'Las calculadoras funcionan en tu navegador. Los archivos no se guardan.' },
+  { icon: Sparkles, title: 'Gratis y sin registro', text: 'Usa todas las herramientas sin crear una cuenta. La cuenta es opcional.' },
+  { icon: ShieldCheck, title: 'Privacidad primero', text: 'Casi todo funciona en tu navegador. Tus archivos solo se guardan si tú lo eliges, y se borran a los 5 días.' },
   { icon: Gauge, title: 'Rápido en cualquier dispositivo', text: 'Diseñado para computadora, tablet y celular.' },
 ]
 
@@ -22,14 +23,14 @@ export default function Home() {
   return (
     <>
       <Seo
-        description={`${tools.length} herramientas gratuitas en línea: unir y comprimir PDF, calculadoras de edad, préstamos y porcentajes, generador de QR, contraseñas y más.`}
+        description={HOME_DESCRIPTION}
         path="/"
       />
 
       {/* ---------- Bienvenida ---------- */}
       <section className="relative overflow-hidden border-b border-slate-200 bg-white">
         <div
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--color-brand-100),_transparent_60%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,var(--color-brand-100),transparent_60%)]"
           aria-hidden="true"
         />
         <div className="relative mx-auto max-w-3xl px-4 py-16 text-center sm:py-20">
@@ -38,7 +39,7 @@ export default function Home() {
             <span className="text-brand-600">en un solo lugar</span>
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-lg text-slate-600">
-            PDF, calculadoras y utilidades de productividad. Gratis, rápidas y fáciles de usar.
+            PDF, calculadoras, productividad y educación. Gratis, rápidas y fáciles de usar.
           </p>
           <div className="mx-auto mt-8 max-w-xl">
             <SearchBar

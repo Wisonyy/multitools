@@ -20,6 +20,7 @@ export default function Seo({ title, description, path = '/', noindex = false })
       <meta property="og:title" content={fullTitle} />
       {description && <meta property="og:description" content={description} />}
       <meta property="og:type" content="website" />
+      <meta property="og:locale" content="es_ES" />
       {canonical && <meta property="og:url" content={canonical} />}
     </>
   )

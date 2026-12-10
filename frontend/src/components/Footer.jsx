@@ -12,7 +12,7 @@ export default function Footer() {
         <div className="md:col-span-1">
           <Logo variant="dark" size="md" />
           <p className="mt-3 text-sm leading-relaxed text-slate-400">
-            Herramientas gratuitas en línea para trabajar con PDF, hacer cálculos y ser más productivo.
+            Herramientas gratuitas en línea para trabajar con PDF, hacer cálculos, ser más productivo y estudiar.
             Tus archivos no se guardan de forma permanente.
           </p>
         </div>

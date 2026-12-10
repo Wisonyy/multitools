@@ -45,14 +45,20 @@ export default function Header() {
         </div>
 
         {enabled && (
-          <NavLink to="/cuenta" className={({ isActive }) => `ml-auto hidden items-center gap-1.5 lg:ml-0 md:inline-flex ${linkClass({ isActive })}`} title={user?.email}>
-            <CircleUser className="h-5 w-5" aria-hidden="true" /> {accountLabel}
+          <NavLink
+            to="/cuenta"
+            className={({ isActive }) => `ml-auto inline-flex shrink-0 items-center gap-1.5 lg:ml-0 ${linkClass({ isActive })}`}
+            title={user?.email ?? accountLabel}
+            aria-label={accountLabel}
+          >
+            <CircleUser className="h-6 w-6 md:h-5 md:w-5" aria-hidden="true" />
+            <span className="hidden md:inline">{accountLabel}</span>
           </NavLink>
         )}
 
         <button
           type="button"
-          className="ml-auto rounded-lg p-2 text-slate-600 hover:bg-slate-100 md:hidden"
+          className={`${enabled ? '' : 'ml-auto '}rounded-lg p-2 text-slate-600 hover:bg-slate-100 md:hidden`}
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-controls="menu-movil"

@@ -22,7 +22,7 @@ Para arrancar la API (déjala abierta en una terminal):
 
 ```powershell
 cd backend
-.venv\Scripts\python -m uvicorn app.main:app --reload --port 8000
+.venv\Scripts\python -m uvicorn app.main:app --reload --port 8000 --env-file .env
 ```
 
 Con el frontend en marcha (`npm run dev`), Vite reenvía las llamadas a `/api` al puerto 8000.

@@ -1,4 +1,5 @@
 import Seo from '../components/Seo.jsx'
+import { LEGAL } from '../data/seo.js'
 
 /*
  * Textos legales BÁSICOS de partida. Antes de monetizar o recibir mucho
@@ -41,7 +42,7 @@ export default function LegalPage({ page }) {
   const content = pages[page]
   return (
     <article className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-      <Seo title={content.title} description={content.sections[0][1]} path={`/${page}`} />
+      <Seo title={content.title} description={LEGAL[page].description} path={`/${page}`} />
       <h1 className="text-3xl font-bold text-slate-900">{content.title}</h1>
       <p className="mt-2 text-sm text-slate-400">Última actualización: diciembre de 2026</p>
       <div className="mt-8 space-y-6">

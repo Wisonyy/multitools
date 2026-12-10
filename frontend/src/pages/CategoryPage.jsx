@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom'
 import Seo from '../components/Seo.jsx'
+import { categoryTitle } from '../data/seo.js'
 import ToolGrid from '../components/ToolGrid.jsx'
 import AdSlot from '../components/AdSlot.jsx'
 import NotFound from './NotFound.jsx'
@@ -16,7 +17,7 @@ export default function CategoryPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-      <Seo title={`Herramientas ${category.name} gratis`} description={category.description} path={`/categoria/${category.id}`} />
+      <Seo title={categoryTitle(category)} description={category.description} path={`/categoria/${category.id}`} />
 
       <nav className="mb-6 text-sm text-slate-500" aria-label="Ruta de navegación">
         <Link to="/" className="hover:text-brand-600">Inicio</Link> <span aria-hidden="true">/</span>{' '}

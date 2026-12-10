@@ -9,6 +9,7 @@ import ToolCard from '../components/ToolCard.jsx'
 import NotFound from './NotFound.jsx'
 import { getToolBySlug, getToolsByCategory } from '../data/tools.js'
 import { getCategoryById } from '../data/categories.js'
+import { toolDescription, toolTitle } from '../data/seo.js'
 
 /**
  * Página genérica de herramienta. Carga el componente de la herramienta
@@ -29,7 +30,7 @@ export default function ToolPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-      <Seo title={tool.name} description={tool.description} path={`/${tool.slug}`} noindex={!ToolComponent} />
+      <Seo title={toolTitle(tool)} description={toolDescription(tool)} path={`/${tool.slug}`} noindex={!ToolComponent} />
 
       <nav className="mb-6 text-sm text-slate-500" aria-label="Ruta de navegación">
         <Link to="/" className="hover:text-brand-600">Inicio</Link> <span aria-hidden="true">/</span>{' '}

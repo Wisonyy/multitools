@@ -7,7 +7,7 @@
     "predev": "node scripts/copy-ocr-assets.mjs",
     "dev": "vite",
     "prebuild": "node scripts/copy-ocr-assets.mjs",
-    "build": "vite build",
+    "build": "vite build && node scripts/prerender.mjs",
     "preview": "vite preview",
     "test": "vitest run"
   },
