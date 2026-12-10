@@ -53,6 +53,6 @@ ErrorDocument 404 /404.html
   # Anuncia el resumen para IA (RFC 8288). Cada página indica además su versión Markdown
   # dentro del HTML (<link rel="alternate" type="text/markdown">).
   <FilesMatch "^index\.html$">
-    Header add Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+    Header add Link "</llms.txt>; rel=describedby"
   </FilesMatch>
 </IfModule>
