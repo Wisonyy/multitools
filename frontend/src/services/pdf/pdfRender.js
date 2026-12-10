@@ -7,7 +7,9 @@ import { GlobalWorkerOptions, getDocument } from 'pdfjs-dist'
 import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
 import { PdfError } from './pdfOps.js'
 
-GlobalWorkerOptions.workerSrc = workerUrl
+// «?v=2»: el 10-12-2026 el hosting sirvió este archivo como text/plain y algunos navegadores
+// guardaron esa copia rota en caché; con otra URL todos lo descargan de nuevo.
+GlobalWorkerOptions.workerSrc = `${workerUrl}?v=2`
 
 /** Límite de píxeles por imagen para no agotar la memoria del navegador (≈ 6000 × 6000). */
 export const MAX_PIXELS = 36_000_000
