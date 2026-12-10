@@ -16,6 +16,7 @@ import { buildDocx } from '../../../services/document/buildDocx.js'
 import { OCR_LANGUAGES } from '../../../services/document/ocr.js'
 import { countChars } from '../../../services/document/layout.js'
 import { downloadBlob } from '../../../utils/download.js'
+import SaveToAccount from '../../../components/account/SaveToAccount.jsx'
 import { MB, baseName, formatBytes } from '../../../utils/files.js'
 
 export default function PdfToWord() {
@@ -72,6 +73,7 @@ export default function PdfToWord() {
             <button type="button" onClick={() => downloadBlob(fileName, result.data, DOCX_MIME)} className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-5 py-2.5 font-semibold text-white shadow-sm hover:bg-brand-700">
               <FileText className="h-4 w-4" aria-hidden="true" /> Descargar Word
             </button>
+            <SaveToAccount name={fileName} getFile={() => ({ data: result.data, mime: DOCX_MIME })} />
             <button type="button" onClick={reset} className="rounded-xl px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-white">
               Convertir otro PDF
             </button>

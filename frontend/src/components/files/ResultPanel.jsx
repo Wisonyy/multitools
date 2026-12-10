@@ -7,6 +7,8 @@ import { makeZip } from '../../utils/zip.js'
 import FileThumb from './FileThumb.jsx'
 import PageThumb from './PageThumb.jsx'
 import PreviewDialog from './PreviewDialog.jsx'
+import SaveToAccount from '../account/SaveToAccount.jsx'
+import { useAuth } from '../../hooks/useAuth.jsx'
 
 const kindOf = (mime) => (mime === 'application/pdf' ? 'pdf' : mime === 'image/png' ? 'png' : 'jpeg')
 
@@ -26,6 +28,7 @@ export default function ResultPanel({ outputs, zipName = 'archivos.zip', onReset
   const [preview, setPreview] = useState(null) // índice del archivo abierto en grande
   const total = outputs.reduce((sum, o) => sum + o.data.length, 0)
   const single = outputs.length === 1
+  const { enabled: accounts } = useAuth()
 
   // Llevamos la vista al resultado al terminar
   useEffect(() => {
@@ -60,6 +63,9 @@ export default function ResultPanel({ outputs, zipName = 'archivos.zip', onReset
           >
             <FileArchive className="h-5 w-5" aria-hidden="true" /> Descargar todo en ZIP ({formatBytes(total)})
           </button>
+          <span className="mt-2 ml-0 inline-block sm:mt-4 sm:ml-3">
+            <SaveToAccount name={zipName} getFile={() => ({ data: makeZip(outputs), mime: 'application/zip' })} />
+          </span>
           <ol className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {outputs.map((o, i) => (
               <li key={o.name} className="flex flex-col rounded-xl bg-white p-2 ring-1 ring-emerald-100">
@@ -89,7 +95,10 @@ export default function ResultPanel({ outputs, zipName = 'archivos.zip', onReset
       <p className="mt-4 text-xs text-slate-500">
         {server
           ? 'El archivo se procesó en nuestro servidor y no se ha guardado allí: solo existe en tu navegador hasta que lo descargues.'
-          : 'Los archivos se han creado en tu navegador y no se han subido a ningún servidor.'}
+          : accounts
+            ? 'Los archivos se han creado en tu navegador.'
+            : 'Los archivos se han creado en tu navegador y no se han subido a ningún servidor.'}
+        {accounts && ' Solo se guardan en el servidor si tú pulsas «Guardar en mi cuenta».'}
       </p>
 
       {preview !== null && (
@@ -124,6 +133,7 @@ function SingleResult({ output, onDownload, pageLabel }) {
         <button type="button" onClick={onDownload} className="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-700">
           <Download className="h-4 w-4" aria-hidden="true" /> Descargar
         </button>
+        <SaveToAccount name={output.name} getFile={() => ({ data: output.data, mime: output.mime })} />
       </div>
       {isPdf ? (
         <PdfResultPages data={output.data} pageLabel={pageLabel} />

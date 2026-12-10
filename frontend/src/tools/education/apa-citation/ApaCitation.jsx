@@ -7,6 +7,7 @@ import ToolInfo from '../../../components/ui/ToolInfo.jsx'
 import { downloadBlob } from '../../../utils/download.js'
 import { SOURCE_TYPES, buildInTextCitation, buildReference, missingFields, referenceHtml, referenceText, sortReferences } from './apa.js'
 import { referencesToDocx } from './exportDocx.js'
+import SaveToAccount from '../../../components/account/SaveToAccount.jsx'
 
 const STORAGE_KEY = 'mto-apa-referencias'
 const MONTH_OPTIONS = [{ value: '', label: '—' }, ...['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'].map((m, i) => ({ value: String(i + 1), label: m }))]
@@ -243,6 +244,7 @@ export default function ApaCitation() {
               >
                 <FileText className="h-4 w-4" aria-hidden="true" /> Descargar Word
               </button>
+              <SaveToAccount compact name="referencias-apa.docx" getFile={async () => ({ data: await referencesToDocx(sorted, { lang: sorted[0]?.lang }), mime: DOCX_MIME })} />
               <button type="button" onClick={() => window.confirm('¿Borrar todas las referencias de la lista?') && setList([])} className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium text-rose-700 hover:bg-rose-50">
                 <Trash2 className="h-4 w-4" aria-hidden="true" /> Vaciar
               </button>

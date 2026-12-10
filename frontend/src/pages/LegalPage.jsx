@@ -9,7 +9,9 @@ const pages = {
     title: 'Política de privacidad',
     sections: [
       ['Datos que tratamos', 'MultiTools Online no requiere registro. Las calculadoras y herramientas de productividad se ejecutan en tu navegador: los datos que escribes no se envían a nuestros servidores.'],
-      ['Archivos subidos', 'Los archivos que subas a las herramientas PDF se procesan únicamente para generar el resultado y se eliminan automáticamente después. No los guardamos de forma permanente ni los compartimos con terceros.'],
+      ['Cuenta opcional con Google', 'Si decides iniciar sesión con Google, solo recibimos y guardamos tu nombre, tu correo y el identificador de tu cuenta de Google, para reconocerte. No obtenemos tu contraseña ni acceso a tu Gmail, Drive ni otros datos de Google. Puedes borrar tu cuenta en cualquier momento desde «Mis archivos» y se eliminará todo.'],
+      ['Archivos guardados en tu cuenta', 'Solo guardamos en el servidor los archivos para los que pulsas «Guardar en mi cuenta». Se almacenan cifrados, solo tú puedes descargarlos y se borran automáticamente a los 5 días (o antes, si los borras tú). Hay un límite de espacio por cuenta.'],
+      ['Archivos subidos', 'Los archivos que subas a las herramientas que usan el servidor se procesan únicamente para generar el resultado y se descartan al terminar. No los guardamos de forma permanente ni los compartimos con terceros.'],
       ['Publicidad', 'En el futuro el sitio podrá mostrar anuncios de Google AdSense. Google puede usar cookies para mostrar anuncios. Esta política se actualizará antes de activarlos.'],
       ['Contacto', 'Si tienes dudas sobre el tratamiento de tus datos, puedes escribirnos a través de los canales de contacto del sitio.'],
     ],
@@ -20,6 +22,7 @@ const pages = {
       ['Uso del servicio', 'Las herramientas se ofrecen de forma gratuita y "tal cual". Puedes usarlas para fines personales y profesionales siempre que respetes la ley.'],
       ['Responsabilidad', 'Los resultados de las calculadoras son orientativos. Verifica los cálculos importantes (financieros, fiscales, etc.) con un profesional.'],
       ['Contenido de los usuarios', 'Eres responsable de los archivos que subes y debes tener derecho a utilizarlos.'],
+      ['Cuentas y archivos guardados', 'La cuenta es gratuita y opcional. El espacio para guardar archivos es temporal (5 días) y limitado; no es un servicio de copia de seguridad, así que conserva tus propias copias de lo importante.'],
       ['Cambios', 'Podemos actualizar estos términos. La versión vigente será siempre la publicada en esta página.'],
     ],
   },
@@ -27,6 +30,8 @@ const pages = {
     title: 'Política de cookies',
     sections: [
       ['Situación actual', 'Actualmente MultiTools Online no utiliza cookies de publicidad ni de seguimiento.'],
+      ['Cookie de sesión', 'Si inicias sesión, usamos una única cookie técnica («mt_session») para mantener tu sesión abierta hasta 7 días. Es necesaria para que funcione tu cuenta, no sirve para seguirte y se borra al cerrar sesión.'],
+      ['Inicio de sesión con Google', 'El botón «Iniciar sesión con Google» lo carga Google solo en las páginas donde lo usas, y Google puede utilizar sus propias cookies según su política de privacidad.'],
       ['En el futuro', 'Si activamos publicidad o analítica, te informaremos aquí y te pediremos consentimiento cuando la ley lo exija.'],
     ],
   },

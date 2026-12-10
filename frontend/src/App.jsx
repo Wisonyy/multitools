@@ -5,12 +5,14 @@ import CategoryPage from './pages/CategoryPage.jsx'
 import ToolPage from './pages/ToolPage.jsx'
 import LegalPage from './pages/LegalPage.jsx'
 import NotFound from './pages/NotFound.jsx'
+import AccountPage from './pages/AccountPage.jsx'
 
 /**
  * Rutas de la aplicación (URLs amigables):
  *   /                     -> página principal
  *   /categoria/:id        -> herramientas de una categoría
  *   /privacidad, /terminos, /cookies -> páginas legales
+ *   /cuenta               -> iniciar sesión y «Mis archivos»
  *   /:slug                -> cada herramienta (ej. /unir-pdf)
  */
 export default function App() {
@@ -22,6 +24,7 @@ export default function App() {
         <Route path="privacidad" element={<LegalPage page="privacidad" />} />
         <Route path="terminos" element={<LegalPage page="terminos" />} />
         <Route path="cookies" element={<LegalPage page="cookies" />} />
+        <Route path="cuenta" element={<AccountPage />} />
         <Route path=":slug" element={<ToolPage />} />
         <Route path="*" element={<NotFound />} />
       </Route>

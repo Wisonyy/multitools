@@ -2,16 +2,20 @@
 
 Privacidad: los archivos se procesan en memoria y se descartan al responder.
 No se guardan, no se registran sus contenidos ni las contraseñas.
+La única excepción es «Guardar en mi cuenta» (accounts.py): solo si el usuario lo pide,
+cifrado y con borrado automático a los pocos días.
 """
 
 import threading
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel, Field
 
-from . import config
+from . import accounts, config
+from .db import init_db
 from .compress import LEVELS, compress_pdf
 from .office import FORMATS as OFFICE_FORMATS
 from .office import OfficeUnavailableError, convert_to_pdf
@@ -20,7 +24,16 @@ from .protect import protect_pdf
 from .translate import TranslateInputError, TranslateUnavailableError, available_languages, translate_texts
 from .unlock import unlock_pdf
 
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    if config.accounts_enabled():
+        init_db()
+        accounts.start_cleanup_thread()
+    yield
+
+
 app = FastAPI(
+    lifespan=lifespan,
     title="MultiTools Online API",
     version="1.0.0",
     docs_url=None,  # sin páginas de documentación públicas
@@ -31,7 +44,8 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=config.ALLOWED_ORIGINS,
-    allow_methods=["GET", "POST"],
+    allow_methods=["GET", "POST", "DELETE"],
+    allow_credentials=True,  # cookie de sesión de las cuentas
     allow_headers=["*"],
     expose_headers=["X-Original-Size", "X-Result-Size", "X-Images-Compressed"],
 )
@@ -158,3 +172,6 @@ def translate_languages():
 def translate(body: TranslateRequest):
     """Traduce una lista de párrafos. El texto no se guarda ni se registra."""
     return {"texts": _run_job(translate_texts, body.texts, body.source, body.target)}
+
+
+app.include_router(accounts.router)

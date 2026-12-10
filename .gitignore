@@ -5,6 +5,7 @@ dist/
 # Archivos copiados o descargados automáticamente (no se suben)
 frontend/public/ocr/
 backend/models/
+backend/data/
 
 # Variables de entorno (pueden contener claves)
 .env

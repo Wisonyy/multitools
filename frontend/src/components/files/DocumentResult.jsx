@@ -6,6 +6,7 @@ import { downloadBlob, downloadTextFile } from '../../utils/download.js'
 import { buildDocx } from '../../services/document/buildDocx.js'
 import { modelToText } from '../../services/document/layout.js'
 import ErrorNote from './ErrorNote.jsx'
+import SaveToAccount from '../account/SaveToAccount.jsx'
 
 export const DOCX_MIME = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
 
@@ -45,6 +46,7 @@ export default function DocumentResult({ model, fileBase, onReset, note, languag
           <Download className="h-4 w-4" aria-hidden="true" /> Descargar .txt
         </button>
         <CopyButton text={text} label="Copiar todo" />
+        <SaveToAccount name={`${fileBase}.docx`} getFile={async () => ({ data: await buildDocx(model, { language }), mime: DOCX_MIME })} />
       </div>
       <ErrorNote className="mt-3">{error}</ErrorNote>
       <button type="button" onClick={onReset} className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900">
