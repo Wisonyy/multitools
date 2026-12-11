@@ -15,7 +15,7 @@ export const LEGAL_PAGES = {
     sections: [
       ['Qué es', 'MultiTools Online es una colección de herramientas gratuitas en línea para trabajar con PDF, hacer cálculos, ser más productivo y estudiar: unir, dividir y convertir PDF, calculadoras, generador de códigos QR, citas APA, promedio de notas y más.'],
       ['Cómo funciona', 'Casi todas las herramientas se ejecutan en tu navegador, así que tus archivos no salen de tu dispositivo. Las que necesitan más potencia (comprimir, proteger o traducir PDF y pasar documentos de Office a PDF) procesan el archivo en nuestro servidor y lo descartan al terminar.'],
-      ['Gratis y sin registro', 'Todas las herramientas son gratuitas y no necesitas una cuenta para usarlas. La cuenta con Google es opcional y solo sirve para guardar resultados durante 5 días. En el futuro el sitio podrá mostrar publicidad para cubrir sus costes.'],
+      ['Gratis y sin registro', 'Todas las herramientas son gratuitas y no necesitas una cuenta para usarlas. La cuenta con Google es opcional y solo sirve para guardar resultados durante 5 días. Para cubrir sus costes, el sitio muestra anuncios de Google AdSense a quienes aceptan las cookies.'],
       ['Un proyecto independiente', 'MultiTools Online es un proyecto independiente en crecimiento: añadimos herramientas nuevas y mejoramos las existentes según lo que más necesitan quienes las usan.'],
       ['Contacto', `Para dudas, sugerencias, errores o temas de privacidad, escríbenos a ${CONTACT_EMAIL}. Respondemos en español.`],
     ],
@@ -28,7 +28,7 @@ export const LEGAL_PAGES = {
       ['Archivos guardados en tu cuenta', 'Solo guardamos en el servidor los archivos para los que pulsas «Guardar en mi cuenta». Se almacenan cifrados, solo tú puedes descargarlos y se borran automáticamente a los 5 días (o antes, si los borras tú). Hay un límite de espacio por cuenta.'],
       ['Archivos subidos', 'Los archivos que subas a las herramientas que usan el servidor se procesan únicamente para generar el resultado y se descartan al terminar. No los guardamos de forma permanente ni los compartimos con terceros.'],
       ['Medición de visitas (solo si aceptas)', 'Usamos Google Tag Manager para incorporar herramientas de medición de Google, como Google Analytics, que nos dicen cuántas personas visitan la web y qué herramientas se usan, para mejorarla. Solo se cargan si pulsas «Aceptar» en el aviso de cookies; si las rechazas, no se carga nada de Google y la web funciona igual. Google recibe datos técnicos como páginas vistas, tipo de dispositivo, navegador y una dirección IP aproximada, y los trata según su propia política de privacidad. Nunca enviamos a Google el contenido de tus archivos ni lo que escribes en las herramientas. Puedes cambiar tu elección cuando quieras en «Configurar cookies», al pie de cada página.'],
-      ['Publicidad', 'En el futuro el sitio podrá mostrar anuncios de Google AdSense. Google puede usar cookies para mostrar anuncios. Esta política se actualizará antes de activarlos.'],
+      ['Publicidad (solo si aceptas)', 'Si pulsas «Aceptar» en el aviso de cookies, mostramos anuncios de Google AdSense para mantener la web gratuita. Google y sus socios pueden usar cookies e identificadores para mostrar anuncios, incluidos anuncios personalizados según tus visitas a este y otros sitios, limitar cuántas veces ves uno y medir su rendimiento. Google trata esos datos según su propia política (policies.google.com/technologies/ads), y puedes desactivar los anuncios personalizados en adssettings.google.com. Si rechazas las cookies, no cargamos AdSense y no ves anuncios. Nunca compartimos con anunciantes el contenido de tus archivos ni lo que escribes en las herramientas.'],
       ['Contacto', `Si tienes dudas sobre el tratamiento de tus datos o quieres acceder a ellos, corregirlos o eliminarlos, escríbenos a ${CONTACT_EMAIL}.`],
     ],
   },
@@ -45,12 +45,12 @@ export const LEGAL_PAGES = {
   cookies: {
     title: 'Política de cookies',
     sections: [
-      ['Resumen', 'MultiTools Online solo usa cookies técnicas necesarias y, si tú lo aceptas, cookies de medición de Google. Actualmente no usamos cookies de publicidad.'],
+      ['Resumen', 'MultiTools Online solo usa cookies técnicas necesarias y, si tú lo aceptas, cookies de medición y de publicidad de Google.'],
       ['Cookie de sesión', 'Si inicias sesión, usamos una única cookie técnica («mt_session») para mantener tu sesión abierta hasta 7 días. Es necesaria para que funcione tu cuenta, no sirve para seguirte y se borra al cerrar sesión.'],
       ['Inicio de sesión con Google', 'El botón «Iniciar sesión con Google» lo carga Google solo en las páginas donde lo usas, y Google puede utilizar sus propias cookies según su política de privacidad.'],
       ['Cookies de medición (opcionales)', 'Si pulsas «Aceptar» en el aviso de cookies, cargamos Google Tag Manager y las herramientas de medición de Google que configuremos en él (por ejemplo, Google Analytics, con cookies como «_ga»). Sirven para contar visitas y saber qué herramientas se usan. Si pulsas «Rechazar», no se cargan ni se crean esas cookies.'],
-      ['Tu elección', 'Guardamos tu elección en el almacenamiento de tu navegador («mto-consent-v1») para no preguntarte en cada visita. Puedes cambiarla cuando quieras en «Configurar cookies», al pie de cada página. Si retiras tu permiso, borramos las cookies de medición de Google de este sitio.'],
-      ['En el futuro', 'Si activamos publicidad, te informaremos aquí y te pediremos consentimiento cuando la ley lo exija.'],
+      ['Cookies de publicidad (opcionales)', 'Si pulsas «Aceptar», cargamos Google AdSense, que puede crear cookies como «__gads», «__gpi» o «__eoi» y usar identificadores para mostrarte anuncios (personalizados o no), evitar que veas el mismo anuncio muchas veces y medir su rendimiento. Más información en policies.google.com/technologies/ads. Si pulsas «Rechazar», no se carga AdSense y no ves anuncios.'],
+      ['Tu elección', 'Guardamos tu elección en el almacenamiento de tu navegador («mto-consent-v2») para no preguntarte en cada visita. Puedes cambiarla cuando quieras en «Configurar cookies», al pie de cada página. Si retiras tu permiso, borramos las cookies de medición y publicidad de Google de este sitio y dejamos de cargar sus herramientas.'],
     ],
   },
 }

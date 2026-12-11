@@ -23,7 +23,7 @@ export const LEGAL = {
   'acerca-de': { title: 'Acerca de', description: 'Qué es MultiTools Online, cómo funcionan sus herramientas gratuitas y cómo contactarnos.' },
   privacidad: { title: 'Política de privacidad', description: 'Cómo trata MultiTools Online tus datos y tus archivos: procesamiento en el navegador, cuentas opcionales con Google y borrado a los 5 días.' },
   terminos: { title: 'Términos de uso', description: 'Condiciones de uso de las herramientas gratuitas de MultiTools Online.' },
-  cookies: { title: 'Política de cookies', description: 'Qué cookies usa MultiTools Online: una cookie técnica de sesión y, solo si las aceptas, cookies de medición de Google.' },
+  cookies: { title: 'Política de cookies', description: 'Qué cookies usa MultiTools Online: una cookie técnica de sesión y, solo si las aceptas, cookies de medición y publicidad de Google.' },
 }
 
 const APP_CATEGORY = { pdf: 'UtilitiesApplication', calculadoras: 'UtilitiesApplication', productividad: 'ProductivityApplication', educacion: 'EducationalApplication' }

@@ -40,10 +40,11 @@ export default function CookieBanner() {
       <div className="mx-auto flex max-w-4xl flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-xl sm:flex-row sm:items-center">
         <Cookie className="hidden h-8 w-8 shrink-0 text-brand-600 sm:block" aria-hidden="true" />
         <div className="flex-1 text-sm text-slate-600">
-          <h2 id="cookie-banner-title" className="font-semibold text-slate-900">¿Aceptas cookies de medición?</h2>
+          <h2 id="cookie-banner-title" className="font-semibold text-slate-900">¿Aceptas cookies de medición y publicidad?</h2>
           <p id="cookie-banner-text" className="mt-1 leading-relaxed">
-            Con tu permiso usamos herramientas de Google para saber cuántas personas visitan la web y mejorarla.
-            Si las rechazas, todo funciona igual. Tus archivos nunca se comparten.{' '}
+            Con tu permiso usamos herramientas de Google para saber cuántas personas visitan la web y para
+            mostrar anuncios, que pueden ser personalizados y nos ayudan a mantenerla gratis. Si las rechazas,
+            todo funciona igual y sin anuncios. Tus archivos nunca se comparten.{' '}
             <Link to="/cookies" className="font-medium text-brand-700 underline">Más información</Link>
             {current && (
               <span className="mt-1 block text-xs text-slate-400">

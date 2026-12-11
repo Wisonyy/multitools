@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest'
-import { validGtmId, getChoice, setChoice, initConsent, loadTagManager, CONSENT_KEY } from './consent.js'
+import { validGtmId, validAdsenseClient, getChoice, setChoice, initConsent, loadTagManager, CONSENT_KEY, ADSENSE_CLIENT } from './consent.js'
 
 function memoryStorage(initial = {}) {
   const data = { ...initial }
@@ -111,5 +111,49 @@ describe('consentimiento', () => {
     const blocked = { getItem() { throw new Error('bloqueado') }, setItem() { throw new Error('bloqueado') } }
     expect(getChoice(blocked)).toBeNull()
     expect(() => setChoice('denied', { storage: blocked, win: dom.win, doc: dom.doc })).not.toThrow()
+  })
+
+  const ADS = 'ca-pub-5938828266314360'
+  const ADS_SRC = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADS}`
+
+  it('AdSense no se carga sin elección ni si rechazó', () => {
+    expect(initConsent('GTM-TQ4JRJG3', memoryStorage(), dom.win, dom.doc, ADS)).toBe(false)
+    expect(initConsent('GTM-TQ4JRJG3', memoryStorage({ [CONSENT_KEY]: 'denied' }), dom.win, dom.doc, ADS)).toBe(false)
+    setChoice('denied', { gtmId: 'GTM-TQ4JRJG3', adsClient: ADS, storage: memoryStorage(), win: dom.win, doc: dom.doc })
+    expect(dom.appended).toHaveLength(0)
+  })
+
+  it('al aceptar carga AdSense una sola vez, con crossorigin', () => {
+    const storage = memoryStorage()
+    setChoice('granted', { gtmId: 'GTM-TQ4JRJG3', adsClient: ADS, storage, win: dom.win, doc: dom.doc })
+    setChoice('granted', { gtmId: 'GTM-TQ4JRJG3', adsClient: ADS, storage, win: dom.win, doc: dom.doc })
+    const ads = dom.appended.filter((el) => el.src === ADS_SRC)
+    expect(ads).toHaveLength(1)
+    expect(ads[0].crossOrigin).toBe('anonymous')
+    expect(ads[0].async).toBe(true)
+  })
+
+  it('en la siguiente visita, si aceptó, carga AdSense y Tag Manager', () => {
+    const storage = memoryStorage({ [CONSENT_KEY]: 'granted' })
+    expect(initConsent('GTM-TQ4JRJG3', storage, dom.win, dom.doc, ADS)).toBe(true)
+    expect(dom.appended.map((el) => el.src)).toContain(ADS_SRC)
+  })
+
+  it('al retirar el consentimiento recarga para quitar los anuncios', () => {
+    const storage = memoryStorage()
+    setChoice('granted', { gtmId: 'GTM-TQ4JRJG3', adsClient: ADS, storage, win: dom.win, doc: dom.doc })
+    setChoice('denied', { gtmId: 'GTM-TQ4JRJG3', adsClient: ADS, storage, win: dom.win, doc: dom.doc })
+    expect(dom.win.reloaded).toBe(1)
+  })
+
+  it('validAdsenseClient solo acepta IDs de editor', () => {
+    expect(validAdsenseClient(ADS)).toBe(ADS)
+    expect(validAdsenseClient('')).toBe('')
+    expect(validAdsenseClient('ca-pub-1"><script>')).toBe('')
+    expect(validAdsenseClient('pub-5938828266314360')).toBe('')
+  })
+
+  it('en desarrollo y pruebas no se piden anuncios', () => {
+    expect(ADSENSE_CLIENT).toBe('')
   })
 })

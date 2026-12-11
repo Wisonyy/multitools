@@ -1,34 +1,23 @@
 import { useEffect, useRef } from 'react'
+import { ADSENSE_CLIENT, adsAllowed, loadAdSense } from '../services/consent.js'
 
 /**
  * Espacio publicitario preparado para Google AdSense.
  *
- * - Si VITE_ADSENSE_CLIENT NO está configurado (aún no hay aprobación):
- *     · en desarrollo se ve un recuadro gris que indica dónde irá el anuncio;
- *     · en producción no se muestra NADA (no simulamos anuncios).
- * - Cuando AdSense apruebe el sitio, basta con poner el ID en .env.local
- *   (o en Vercel) y pasar el "slot" de cada bloque de anuncio.
+ * - Hoy la web usa anuncios AUTOMÁTICOS (los coloca Google; ver services/consent.js), así que
+ *   estos bloques no tienen «slot» y no muestran nada. Para un bloque fijo, crea la unidad
+ *   en AdSense y pasa su ID en `slot`.
+ * - Solo se rellena si el visitante aceptó las cookies; si no, no se muestra NADA.
+ * - En desarrollo se ve un recuadro gris que indica dónde irá el anuncio (no simulamos anuncios).
  */
-const ADSENSE_CLIENT = import.meta.env.VITE_ADSENSE_CLIENT
-let scriptLoaded = false
-
-function loadAdSenseScript() {
-  if (scriptLoaded || !ADSENSE_CLIENT) return
-  const s = document.createElement('script')
-  s.async = true
-  s.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`
-  s.crossOrigin = 'anonymous'
-  document.head.appendChild(s)
-  scriptLoaded = true
-}
 
 export default function AdSlot({ slot, className = '', label = 'Espacio publicitario' }) {
   const pushed = useRef(false)
-  const active = Boolean(ADSENSE_CLIENT && slot)
+  const active = Boolean(slot) && adsAllowed()
 
   useEffect(() => {
     if (!active || pushed.current) return
-    loadAdSenseScript()
+    loadAdSense(ADSENSE_CLIENT)
     try {
       ;(window.adsbygoogle = window.adsbygoogle || []).push({})
       pushed.current = true
